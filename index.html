@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chairman&#39;s Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chairman">
+<meta name="theme-color" content="#2f4754">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+#netpill{position:fixed;right:10px;bottom:10px;z-index:99;font:600 13px/1 "Source Sans 3",system-ui,sans-serif;padding:8px 12px;border-radius:20px;background:#fff;border:1px solid #d9dde0;color:#55606a;box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:none;transition:opacity .4s}
+#netpill i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#3a9a5b}
+#netpill.off i{background:#c8862a}#netpill.fade{opacity:0}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, calm and readable from a lectern
+   IDEA the printed meeting workbook clipped to a chairman's board, with its three section colours
+   PICTURE the live program itself: rail of parts, the script to say, timer and counsel card
+   COLOUR white or night ground, slate for Treasures, gold for Field Ministry, maroon for Living as Christians
+   TYPE Source Sans 3 throughout, large script text
+   LAYOUT laptop/tablet: rail | now | reference; 720px: rail strip on top; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--panel:light-dark(#f5f5f2,#1a1d20);--line:light-dark(#dadad3,#30353a);--ink:light-dark(#1a1c1e,#eceae5);--mute:light-dark(#5c6268,#a5abb0);--tre:light-dark(#3a5664,#8db3c6);--min:light-dark(#9a6a0c,#e6b04a);--liv:light-dark(#8a2424,#ec8b82);--ok:light-dark(#2d7a4c,#73d39c);--warn:light-dark(#a86300,#f4bd55);--bad:light-dark(#b3261e,#ff8077);--sec:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+button:hover{border-color:var(--mute)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.ghost{background:none;border-color:transparent;color:var(--mute);padding:0 10px}
+input,select,textarea{font-weight:400;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+textarea{resize:vertical;line-height:1.5}
+label input,label select,label textarea{color:var(--ink)}
+input[data-name]{font-weight:700;font-size:19px;color:var(--ink)}
+td input[data-name]{font-size:16px}
+a{color:var(--tre)}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px max(16px,2vw);background:var(--bg);border-bottom:1px solid var(--line)}
+.top h1{font-size:22px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em;margin-right:auto}
+.top h1 small{display:block;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0}
+#week{width:auto;min-width:200px;font-weight:600}
+#jump{width:auto;max-width:340px;font-weight:600;border-color:var(--ink)}
+.tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px}
+.tabs button{border:0;background:none}
+.tabs button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px #0002}
+.clock{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.clock b{font-size:22px}
+.clock span{font-size:14px;color:var(--mute);white-space:nowrap}
+.sync{font-size:14px;color:var(--mute);white-space:nowrap}.sync.ok{color:var(--ok)}.sync.warn{color:var(--warn)}.sync.bad{color:var(--bad);font-weight:700}
+.clock .late{color:var(--bad);font-weight:700}.clock .ontime{color:var(--ok);font-weight:700}
+/* live */
+#live{display:grid;grid-template-columns:270px minmax(0,1fr) 300px;height:calc(100% - 66px)}
+#rail,#ref{overflow:auto;border-right:1px solid var(--line);padding:12px}
+#ref{border-right:0;border-left:1px solid var(--line);background:var(--panel)}
+#rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#rail li{display:block}#rail li button{width:100%;height:auto;text-align:left;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:8px 10px;border:0;background:none;border-radius:8px;min-height:44px;font-weight:400}
+#rail li button[aria-current=true]{background:var(--panel);outline:2px solid var(--sec)}
+#rail .dot{width:10px;height:10px;border-radius:50%;background:var(--sec);margin-top:6px}
+#rail .t{font-weight:600;line-height:1.25}
+#rail .who{grid-column:2;font-size:14px;color:var(--mute)}
+#rail .m{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+#rail .done .t{color:var(--mute);text-decoration:line-through}
+.sec-h{font-size:13px;font-weight:700;color:var(--sec);margin:12px 10px 4px}
+#now{overflow:auto;padding:0 0 90px}
+.band{padding:18px max(18px,2.5vw);background:color-mix(in srgb,var(--sec) 13%,var(--bg));border-bottom:2px solid var(--sec)}
+.band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:start}
+.upnext{width:230px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;display:grid;gap:2px;font-size:14px;line-height:1.3;border-top:4px solid var(--nx)}
+.upnext.low{width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:16px 20px;border-top-width:6px;font-size:19px;line-height:1.35}
+.upnext.low b{font-size:24px;font-weight:800}
+.upnext.low .k{font-size:16px}
+.upnext.low .who{font-size:21px;font-weight:700}
+.upnext .k{font-size:13px;font-weight:700;color:var(--nx)}
+.upnext b{font-size:16px;line-height:1.25}
+.upnext .sub{color:var(--mute)}
+.upnext .cl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.upnext .who{font-weight:600}
+.upnext .who.miss{color:var(--warn)}
+.upnext .m{color:var(--mute);font-variant-numeric:tabular-nums}
+.band .secname{color:var(--sec);font-weight:700;font-size:15px}
+.band h2{font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.02em;margin:4px 0 6px;text-wrap:balance}
+.band .meta{color:var(--mute);font-size:15px}
+.body{padding:16px max(18px,2.5vw);display:grid;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row>label{flex:1 1 200px}
+label{font-size:14px;font-weight:600;color:var(--mute);display:grid;gap:4px}
+.say{font-size:21px;line-height:1.5;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);min-height:120px}
+.cue{font-size:15px;color:var(--mute);margin:0}
+.lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px;font-weight:800;color:var(--ink)}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:12px}
+.lbl h3{color:var(--ink)}.card h3{margin:0;font-size:19px;line-height:1.2}
+.pt{display:inline-flex;gap:6px;align-items:center;font-weight:700;color:var(--sec)}
+.ptext{font-size:18px;line-height:1.5;padding:12px 14px;border-radius:10px;background:var(--panel);white-space:pre-wrap}
+.vbox{display:grid;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--tre) 6%,var(--bg))}
+.vchips button{min-width:48px;padding:0 10px;font-variant-numeric:tabular-nums}
+.vchips button[aria-pressed=true]{background:var(--tre);border-color:var(--tre);color:var(--bg)}
+.vsel{color:var(--tre);font-weight:800;font-size:16px}
+textarea[data-note],input[data-note]{font-size:20px;line-height:1.5;padding:12px 14px;color:var(--ink)}
+.card label{font-size:16px;font-weight:700;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:999px;font-weight:600;font-size:15px;padding:0 14px}
+.chips button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.shaped{font-size:20px;line-height:1.5;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.segs{display:grid;gap:18px}
+.seg{display:grid;gap:6px}
+.sl{color:var(--c);font-size:15px;font-weight:800}
+.seg .say{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.songb{background:#2f4754;color:#fff;border-radius:14px;padding:16px 18px;display:grid;gap:4px}
+.songb .k{font-size:15px;font-weight:700;color:#c9d6dd}
+.songb b{font-size:clamp(26px,3.2vw,34px);line-height:1.15;font-weight:800}
+.songb .sc{font-size:19px;font-weight:600;color:#e6b04a}
+.songb .pr{font-size:17px;font-weight:600;color:#fff}
+.minisong{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:#2f4754;color:#fff;border-radius:10px;padding:8px 14px;font-size:16px;font-weight:600;margin-left:auto}
+.minisong b{font-weight:800}
+.minisong i{font-style:normal;color:#e6b04a}
+.minisong span{color:#c9d6dd}
+.asg{border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--sec) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--sec) 35%,var(--line));display:grid;gap:6px}
+.band .asg{margin-top:10px;padding:10px 14px;gap:3px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.band .asgl{font-size:13px}
+.band .asgt{font-size:18px;line-height:1.4}
+.band .asg ul{font-size:16px}
+.band .asgk{font-size:14px}
+.asgl{font-size:14px;font-weight:700;color:var(--sec)}
+.asgt{font-size:20px;line-height:1.45}
+.asgsrc{color:var(--mute);font-size:16px}
+.asg ul{margin:2px 0 0;padding-left:22px;font-size:18px;line-height:1.45;display:grid;gap:4px}
+.asgk{font-size:15px;font-weight:600;color:var(--mute)}
+.ann{display:grid;gap:8px}
+.cast{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.castl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.castl li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line);font-size:17px}
+.castl li:last-child{border-bottom:0}
+.castl span{color:var(--mute)}
+.castl b{text-align:right}
+.castl li.stu b{font-size:19px;font-weight:800}
+.castl li.stu span{color:var(--ink);font-weight:600}
+.nwl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.nwl li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:4px 0;font-size:15px}
+.nwl span{color:var(--mute)}
+.offby{display:inline-block;margin-left:10px;background:var(--sec);color:var(--bg);font-weight:800;font-size:17px;padding:3px 12px;border-radius:999px;vertical-align:1px}
+.turn{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--bg));color:var(--bad);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.turn b{font-size:clamp(20px,2.4vw,26px);line-height:1.2;font-weight:800}
+.turn span{font-size:18px;font-weight:700;color:var(--ink)}
+.turn small{font-size:15px;font-weight:600;color:var(--bad)}
+.nav{position:sticky;bottom:0;display:flex;gap:10px;padding:10px max(18px,2.5vw);background:var(--bg);border-top:1px solid var(--line);margin-top:8px}
+.nav button{flex:1}
+#ref h3{font-size:15px;margin:14px 0 6px}
+#ref h3:first-child{margin-top:0}
+#ref ul{margin:0;padding-left:18px}
+#ref p{margin:0 0 8px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.thumbs button{padding:0;border-radius:8px;overflow:hidden;aspect-ratio:3/4;position:relative}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.thumbs .x{position:absolute;top:4px;right:4px;min-height:28px;width:28px;padding:0;border-radius:50%;background:var(--bg);font-size:16px;line-height:1}
+.muted{color:var(--mute);font-size:14px}
+/* prep */
+#prep{max-width:1240px;margin:0 auto;padding:18px max(16px,2.5vw) 80px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+#prep .col{display:grid;gap:18px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mute);font-weight:700}
+td .pn{font-weight:600;line-height:1.2}
+td .ps{font-size:13px;color:var(--mute)}
+td input{min-height:40px;padding:6px 9px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.drop.on{border-color:var(--min)}
+.file{position:relative;overflow:hidden;display:inline-flex}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#lb{position:fixed;inset:0;background:#000d;display:none;z-index:20;overflow:auto;padding:16px;justify-items:center}
+#lb.on{display:grid}
+#lb img{max-width:min(100%,1100px);height:auto;border-radius:8px}
+#lb button{position:fixed;top:12px;right:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw}
+#toast.on{opacity:1}
+[hidden]{display:none!important}
+#live.norail #rail{display:none}
+#live.noref{grid-template-columns:270px minmax(0,1fr)}
+#live.norail.noref{grid-template-columns:minmax(0,1fr)}
+#live.norail{grid-template-columns:minmax(0,1fr) 300px}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:1100px){#live.norail{grid-template-columns:minmax(0,1fr)}#live.norail #now,#live.norail #ref{grid-column:1}#live{grid-template-columns:240px minmax(0,1fr);height:auto}#rail{grid-row:1/span 2;grid-column:1;align-self:stretch;overflow:visible;position:static;max-height:none}#now{grid-column:2;overflow:visible}#ref{grid-column:2;border-left:0;border-top:1px solid var(--line)}.nav{position:static}#now{padding-bottom:16px}}
+@media(max-width:1000px){#prep{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#live{display:block}#rail{position:static;max-height:none;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;padding:8px}#rail ol{display:flex;gap:6px}#rail li{flex:none}#rail li.sec-h{display:none}#rail li button{width:190px}#prep{grid-template-columns:minmax(0,1fr)}.say{font-size:19px}}
+@media(max-width:600px){.band{grid-template-columns:minmax(0,1fr)}.upnext{width:auto}.top h1 small{display:none}#week{min-width:0;flex:1}.clock b{font-size:18px}th:nth-child(2),td:nth-child(2){display:none}}
+.say.rd{min-height:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.say.rd:empty::before{content:"Empty. Tap Edit to write something.";color:var(--mute);font-size:16px}
+.rdb{display:grid;gap:6px}
+mark.uh{background:#ffd84d;color:inherit;border-radius:3px;padding:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.uh.sel{outline:2px solid currentColor;outline-offset:1px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) mark.uh{background:rgba(240,200,60,.42)}}
+:root[data-theme="dark"] mark.uh{background:rgba(240,200,60,.42)}
+[data-hl]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#hlbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;max-width:calc(100vw - 24px);gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#hlbar button{min-height:48px;font-weight:600}
+#hlDel{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+#hlbar[hidden]{display:none!important}
+mark.uh.c1{background:#b5e39a}mark.uh.c2{background:#9fd8f8}mark.uh.c3{background:#cfb6f0}mark.uh.c4{background:#f8b4cf}mark.uh.c5{background:#ffc591}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) mark.uh.c1{background:rgba(120,200,90,.40)}:root:not([data-theme="light"]) mark.uh.c2{background:rgba(90,175,235,.42)}:root:not([data-theme="light"]) mark.uh.c3{background:rgba(165,125,230,.45)}:root:not([data-theme="light"]) mark.uh.c4{background:rgba(235,110,160,.42)}:root:not([data-theme="light"]) mark.uh.c5{background:rgba(245,150,70,.42)}}
+:root[data-theme="dark"] mark.uh.c1{background:rgba(120,200,90,.40)}:root[data-theme="dark"] mark.uh.c2{background:rgba(90,175,235,.42)}:root[data-theme="dark"] mark.uh.c3{background:rgba(165,125,230,.45)}:root[data-theme="dark"] mark.uh.c4{background:rgba(235,110,160,.42)}:root[data-theme="dark"] mark.uh.c5{background:rgba(245,150,70,.42)}
+#hlbar button.sw{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid rgba(0,0,0,.18)}
+#hlbar button.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#hlbar .hlsep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
+#hlbar.colonly #hlDel,#hlbar.colonly .hlsep{display:none}
+#hlColBtn{display:inline-flex;align-items:center;gap:8px}
+.hldot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Chairman's Desk<small>Our Christian Life and Ministry meeting</small></h1>
+  <select id="week" aria-label="Meeting week"></select>
+  <div class="tabs" role="group" aria-label="Mode">
+    <button id="tabPrep" aria-pressed="false">Prepare</button>
+    <button id="tabLive" aria-pressed="true">Chair the meeting</button>
+  </div>
+  <button id="hlColBtn" type="button" aria-label="Highlight color"><span class="hldot" id="hlDot"></span>Color</button>
+  <button id="railBtn" aria-controls="rail">Hide parts list</button>
+  <select id="jump" aria-label="Jump to a part"></select>
+  <div class="clock"><b id="clk">--:--</b><span id="proj">Meeting not started</span><span id="sync" class="sync">Loading…</span><button id="startMtg" class="pri">Start meeting</button></div>
+</header>
+
+<div id="live">
+  <nav id="rail" aria-label="Program"></nav>
+  <section id="now" aria-live="polite"></section>
+  <aside id="ref"></aside>
+</div>
+
+<div id="prep" hidden>
+  <section class="card" id="xferCard" style="margin:12px auto 0;max-width:1100px">
+    <div class="lbl"><h3 id="xferTitle">Use this prep offline</h3></div>
+    <p class="muted" id="xferNote"></p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button id="xferCopy" class="pri">Copy my prep</button><button id="xferPaste">Paste prep</button></div>
+    <textarea id="xferBox" rows="3" hidden aria-label="Prep text" style="width:100%;margin-top:8px;font-size:13px"></textarea>
+    <div class="row" id="xferBoxBtns" hidden style="gap:8px;margin-top:6px"><button id="xferBoxGo" class="pri">Bring in this prep</button><button id="xferBoxX" class="ghost">Close</button></div>
+  </section>
+  <div class="col">
+    <section class="card">
+      <div class="lbl"><h3>Assignments</h3><span class="file"><button id="impBtn">Import names from screenshot</button><input type="file" id="impFile" accept="image/*" multiple aria-label="Schedule screenshot"></span></div>
+      <div class="row" style="align-items:center"><label style="flex:0 1 220px">Meeting starts at<input type="time" id="startTime"></label><span class="muted">Part times and “Off by” times are worked out from this.</span></div>
+      <p class="muted" id="impNote">Snap or screenshot your congregation's schedule and import it, then check the names below. You can type or change any name at any time, for example when someone cancels.</p>
+      <div class="tbl"><table><thead><tr><th>Part</th><th>Min</th><th>Name</th><th>Assistant or reader</th></tr></thead><tbody id="asg"></tbody></table></div>
+      <div class="drop" id="nwBox"><div class="lbl"><span id="nwTitle">Next week's students</span><span class="file"><button id="nwBtn">Add next week's schedule</button><input type="file" id="nwFile" accept="image/*" multiple aria-label="Next week's schedule screenshot"></span></div>
+        <p class="muted" style="margin:0" id="nwNote"></p>
+        <div id="nwList"></div>
+        <div class="row"><button class="ghost" id="nwOpen">Open next week to check or edit</button></div></div>
+    </section>
+    <section class="card">
+      <h3>Study points this week</h3>
+      <p class="muted">Paste each point's wording once and it shows on the counsel card during the meeting. Saved points carry over to every future week that uses them.</p>
+      <div class="drop" id="ptAll"><div class="lbl"><span>Add them all at once</span></div>
+        <p class="muted" style="margin:0">Add a screenshot of each point, one after another. They stack up here. Then tap "Fill in the points." You can also paste text instead.</p>
+        <div class="thumbs" id="ptQ"></div>
+        <div class="row"><span class="file"><button id="ptAllBtn">Add a screenshot</button><input type="file" id="ptAllImg" accept="image/*" multiple aria-label="Add screenshot of a study point"></span></div>
+        <textarea id="ptAllTxt" rows="2" placeholder="Or paste the wording of the points here"></textarea>
+        <div class="row"><button class="pri" id="ptAllGo">Fill in the points</button></div>
+      </div>
+      <div id="ptList" style="display:grid;gap:14px"></div>
+    </section>
+    <section class="card">
+      <h3>Opening comments</h3>
+      <div id="pOpen"></div>
+    </section>
+    <section class="card">
+      <h3>Concluding comments</h3>
+      <label>Style for this week<select id="pConcl"><option value="review">I'll review the main points</option><option value="audience">Ask the audience what they appreciated</option><option value="custom">My own words</option></select></label>
+      <div id="pConclBoxes" style="display:grid;gap:14px"></div>
+      <div class="row"><button class="ghost" data-reset="review,audience,preview">Reset to suggested</button></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h3>Screenshots</h3>
+      <div class="drop" id="dropThis"><div class="lbl"><span>This week</span><span class="file"><button>Add</button><input type="file" accept="image/*" multiple data-slot="this" aria-label="Add screenshots for this week"></span></div><div class="thumbs" id="thThis"></div></div>
+      <div class="drop" id="dropNext"><div class="lbl"><span>Next week</span><span class="file"><button>Add</button><input type="file" accept="image/*" multiple data-slot="next" aria-label="Add screenshots for next week"></span></div><div class="thumbs" id="thNext"></div></div>
+      <p class="muted">Screenshots stay on this device and show in the reference panel while you chair.</p>
+    </section>
+    <section class="card">
+      <h3>Workbook weeks</h3>
+      <div id="wkList"></div>
+      <p class="muted">The weeks above were loaded from wol.jw.org. To add a later week, paste the week's text from wol.jw.org or JW Library, or import a screenshot of the workbook page.</p>
+      <textarea id="addTxt" rows="4" placeholder="Paste a week's workbook text here"></textarea>
+      <div class="row"><button id="addFromTxt">Add week from text</button><span class="file"><button>Add week from screenshot</button><input type="file" id="addImg" accept="image/*" multiple aria-label="Workbook screenshot"></span></div>
+    </section>
+    <section class="card">
+      <h3>Backup</h3>
+      <p class="muted">Everything you enter saves automatically to the app, so it's there next time on any device. A backup copy is optional.</p>
+      <div class="row"><button id="bkCopy">Copy backup</button><button id="bkRestore">Restore from pasted backup</button></div>
+      <textarea id="bkTxt" rows="3" placeholder="Paste a backup here to restore"></textarea>
+    </section>
+  </div>
+</div>
+
+<div id="lb" role="dialog" aria-label="Screenshot"><button id="lbX" class="pri">Close</button><img id="lbImg" alt="Screenshot"></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const TH={1:'Effective Introduction',2:'Conversational Manner',3:'Use of Questions',4:'Scriptures Properly Introduced',5:'Accurate Reading',6:'Scripture Application Made Clear',7:'Accurate and Convincing',8:'Illustrations That Teach',9:'Appropriate Use of Visual Aids',10:'Modulation',11:'Enthusiasm',12:'Warmth and Empathy',13:'Practical Value Made Clear',14:'Main Points Made to Stand Out',15:'Expressed With Conviction',16:'Upbuilding and Positive',17:'Understandable to Others',18:'Informative to Your Audience',19:'Effort to Reach the Heart',20:'Effective Conclusion'};
+const LMD={1:'Interest in Others',2:'Naturalness',3:'Kindness',4:'Humility',5:'Tact',6:'Boldness',7:'Perseverance',8:'Patience',9:'Empathy',10:'Commitment',11:'Simplicity',12:'Courage'};
+const SECN={open:'Opening',tre:'Treasures From God’s Word',min:'Apply Yourself to the Field Ministry',liv:'Living as Christians',close:'Concluding'};
+const SECC={open:'var(--ink)',tre:'var(--tre)',min:'var(--min)',liv:'var(--liv)',close:'var(--ink)'};
+const lmdUrl=l=>`https://wol.jw.org/en/wol/d/r1/lp-e/11020233${String(l).padStart(2,'0')}`;
+const thUrl='https://wol.jw.org/en/wol/publication/r1/lp-e/th';
+const SONGS={7:['Jehovah, Our Strength','Isaiah 12:2'],28:['Gaining Jehovah’s Friendship','Psalm 15'],49:['Making Jehovah’s Heart Glad','Proverbs 27:11'],63:['We’re Jehovah’s Witnesses!','Isaiah 43:10-12'],65:['Move Ahead!','Hebrews 6:1'],71:['We Are Jehovah’s Army!','Ephesians 6:11-14'],74:['Join in the Kingdom Song!','Psalm 98:1'],75:['“Here I Am! Send Me!”','Isaiah 6:8'],90:['Encourage One Another','Hebrews 10:24, 25'],109:['Love Intensely From the Heart','1 Peter 1:22'],133:['Worship Jehovah During Youth','Ecclesiastes 12:1'],134:['Children Are a Trust From God','Psalm 127:3-5'],153:['Give Me Courage','2 Kings 6:16'],158:['“It Will Not Be Late!”','Habakkuk 2:3'],161:['“To Do Your Will Is My Delight”','Psalm 40:8']};
+const songLine=n=>{const s=SONGS[n];return s?`Song ${n} · ${s[0]} · ${s[1]}`:`Song ${n}`};
+const OPEN={
+'2026-11-16':{intro:'Good evening, brothers and sisters. Have you ever felt real grief over someone who stopped serving Jehovah?',tre:'Tonight we begin the book of Lamentations, and in the opening talk we’ll see that Jeremiah felt that same pain, yet he never stopped hoping the people would turn back. Listen for what the talk says about not blaming ourselves for choices that others make. In Spiritual Gems we’ll consider what it meant for Israel’s beauty to be thrown down from heaven to earth.',min:'Our demonstrations then show something many of us find hard, starting a friendly conversation without feeling that we must give a witness right away, and later how a short video can open the way to a Bible study.',liv:'Under Living as Christians we’ll talk about our inactive brothers and sisters, and you may leave tonight with someone specific in mind to encourage.'},
+'2026-11-23':{intro:'Good evening, everyone. When a trial goes on longer than we expected, what keeps us from giving out?',tre:'We finish Lamentations tonight, and the opening talk draws on Jeremiah’s own experience to show how appreciating what Jehovah has already done, and trusting him for each new day, can help us wait patiently. In Spiritual Gems, listen for why enduring hardship while we are young can actually turn out for our good.',min:'Our student assignments include offering a tract to someone we meet informally and a talk reminding older ones how much they mean to the congregation. If you have ever wondered whether you still have much to offer, that talk is for you.',liv:'Then under Living as Christians we’ll focus on our caregivers, those who quietly look after sick or aging loved ones, and how the rest of us can help lighten their load.'},
+'2026-11-30':{intro:'Good evening, brothers and sisters. Tonight we open the book of Ezekiel with one of the most striking visions in the Bible, an enormous celestial chariot that moves faster than anything on earth.',tre:'The opening talk will explain what that chariot represents and leave each of us with a question to think about: am I keeping pace with it? In Spiritual Gems we’ll consider why each cherub had four different faces.',min:'Our demonstrations include an encouraging scene in which a Bible student faces opposition from his family, something many of us can relate to, and a student talk on how God’s Kingdom will replace human governments.',liv:'Under Living as Christians, the elders will address our local needs. Keep that question about keeping pace in mind as the program unfolds.'},
+'2026-12-07':{intro:'Good evening, everyone. Have you ever hesitated at a door because you weren’t sure how the householder would react?',tre:'This week’s reading shows Jehovah preparing Ezekiel for a hard assignment among stubborn people, and the opening talk will give us solid reasons why we can preach without fear. In Spiritual Gems, look for what we learn from Jehovah’s willingness to listen when Ezekiel spoke up.',min:'Our field ministry parts include a public witnessing scene where the person has heard that our congregation is a cult, so pay attention to how the publisher responds calmly, and a Bible study where the teacher kindly raises the subject of cleanliness.',liv:'Then the elders will cover our local needs under Living as Christians. By the end of the evening we should feel better equipped for the ministry this weekend.'},
+'2026-12-14':{intro:'Good evening, brothers and sisters. How does Jehovah feel when people he loves turn away from him?',tre:'This week’s reading in Ezekiel gives us a rare look into his heart, and the opening talk shows why our loyalty really matters to him. In Spiritual Gems we’ll consider what Ezekiel was illustrating when he shaved his head and beard.',min:'Our demonstrations include a conversation with someone who just wants to argue, which may be more familiar than we’d like, and a return visit that features a magazine.',liv:'Then under Living as Christians we’ll discuss why we refrain from nationalistic ceremonies, with practical suggestions for how families can prepare ahead of time. Parents especially will want to listen for those.'}};
+const OSEG=[['intro','Welcome','open'],['tre','Treasures From God’s Word','tre'],['min','Apply Yourself to the Field Ministry','min'],['liv','Living as Christians','liv']];
+const OKEYS=OSEG.map(s=>'open:'+s[0]).join(',');
+function miniSong(){const s=SONGS[W.songs[0]];return `<span class="minisong"><b>Song ${W.songs[0]}</b>${s?' · '+esc(s[0])+' · <i>'+esc(s[1])+'</i>':''}<span>Prayer: ${esc(nm('open')||'not assigned')}</span></span>`}
+function openBlocks(){return `<div class="segs">`+OSEG.map(([k,l,sec])=>`<div class="seg" style="--c:${SECC[sec]}">${scrBox('open:'+k,`<span class="sl">${l}</span>`,2,false)}</div>`).join('')+`<div class="row" style="align-items:center"><button class="ghost" data-reset="${OKEYS}">Reset to suggested</button>${miniSong()}</div></div>`}
+const AUD='Before we close, I’d like to hear from you. What point from tonight’s program did you especially appreciate, or what do you plan to put into practice this week?';
+
+const BUILT=[
+{id:'2026-11-16',label:'November 16–22',reading:'Lamentations 1–2',songs:[28,90,75],wol:'https://wol.jw.org/en/wol/d/r1/lp-e/202026403',
+parts:[
+{n:1,sec:'tre',type:'talk',title:'An Understandable Response to a Terrible Loss',min:10,points:['Jeremiah grieved when people he loved suffered for no longer serving Jehovah (La 2:11; w24.08 28 ¶7-9)','He hoped they would come to their senses, pray humbly and repent (La 2:19)','Video: Introduction to Lamentations','For meditation: what can help if we blame ourselves for others’ poor decisions? (w23.08 29-30 ¶12-13)']},
+{n:2,sec:'tre',type:'gems',title:'Spiritual Gems',min:10,points:['La 2:1: How was “the beauty of Israel” thrown down from heaven to earth? (w07 6/1 9 ¶1)','What spiritual gems have you found in this week’s reading?']},
+{n:3,sec:'tre',type:'reading',title:'Bible Reading',min:4,task:'Lamentations 1:8-18',th:10},
+{n:4,sec:'min',type:'student',title:'Starting a Conversation',min:3,setting:'Informal witnessing',task:'Start a friendly conversation that ends before you give a witness.',lmd:[2,4],assist:true},
+{n:5,sec:'min',type:'student',title:'Following Up',min:4,setting:'Public witnessing',task:'Show a video from the Teaching Toolbox and offer a Bible study.',lmd:[9,4],assist:true},
+{n:6,sec:'min',type:'disc',title:'What Would You Say?',min:5,task:'Discussion. Review lmd lesson 1 point 4b, then use the picture of the door decorated for Christmas: what question could start a conversation, and which Bible truth might be shared?'},
+{n:7,sec:'liv',type:'lac',title:'Do Not Forget Our Inactive Brothers and Sisters',min:15,task:'Discussion based on Ga 6:10 and 1Pe 5:2: why some become inactive and how to help them. Video: Encourage the Inactive Ones, then ask what lessons were learned.'},
+{n:8,sec:'liv',type:'cbs',title:'Congregation Bible Study',min:30,task:'wcg chap. 17'}],
+opening:'Good evening, brothers and sisters. Have you ever felt real grief over someone who stopped serving Jehovah? Tonight we begin the book of Lamentations, and in the opening talk we’ll see that Jeremiah felt that same pain, yet he never stopped hoping the people would turn back. Listen for what the talk says about not blaming ourselves for choices that others make. In Spiritual Gems we’ll consider what it meant for Israel’s beauty to be thrown down from heaven to earth. Our demonstrations then show something many of us find hard, starting a friendly conversation without feeling that we must give a witness right away, and later how a short video can open the way to a Bible study. Under Living as Christians we’ll talk about our inactive brothers and sisters, and you may leave tonight with someone specific in mind to encourage.',
+review:'Jeremiah’s tears for his people remind us that it’s natural to grieve when those we love stop serving Jehovah. Yet he never gave up hope that they would come to their senses. That same hope can move us to reach out to our inactive brothers and sisters, as we discussed tonight. This week, think of one person you haven’t seen in a while and plan a visit or a call.',
+preview:'Next week we finish Lamentations, reading chapters 3 to 5. The opening talk, “Do Not Give Out When Experiencing Trials,” shows how appreciating what Jehovah has already done for us can help us keep going, and under Living as Christians we’ll consider how we can support the caregivers in our congregation.'},
+{id:'2026-11-23',label:'November 23–29',reading:'Lamentations 3–5',songs:[158,109,74],wol:'https://wol.jw.org/en/wol/d/r1/lp-e/202026404',
+parts:[
+{n:1,sec:'tre',type:'talk',title:'Do Not Give Out When Experiencing Trials',min:10,points:['Appreciate what Jehovah has done for you (La 3:22; w24.01 30 ¶16)','Trust that Jehovah will continue to be with you (La 3:23; Mt 6:34)','Wait patiently for your trials to end (La 3:24; w21.08 13 ¶17-19)']},
+{n:2,sec:'tre',type:'gems',title:'Spiritual Gems',min:10,points:['La 3:27: What good can come from enduring hardships during youth? (w07 6/1 11 ¶5)','What spiritual gems have you found in this week’s reading?']},
+{n:3,sec:'tre',type:'reading',title:'Bible Reading',min:4,task:'Lamentations 3:19-42',th:12},
+{n:4,sec:'min',type:'student',title:'Starting a Conversation',min:3,setting:'House to house',task:'Share a Bible truth, such as one from appendix A of the Love People brochure.',lmd:[5,4],assist:true},
+{n:5,sec:'min',type:'student',title:'Starting a Conversation',min:4,setting:'Informal witnessing',task:'Offer a tract.',lmd:[4,3],assist:true},
+{n:6,sec:'min',type:'stalk',title:'Talk',theme:'Older Ones—You Are an Asset to the Congregation',min:5,task:'w25.12 26-30',th:16},
+{n:7,sec:'liv',type:'lac',title:'Help Caregivers Not to Give Out',min:15,task:'Discussion based on Pr 20:18 and Php 2:4. Video: Comfort for the Caregiver, then questions on caregiving, self-care, how the congregation can help, and how Jehovah supports caregivers. See “Maintain Your Joy as a Caregiver,” The Watchtower, November 2025.'},
+{n:8,sec:'liv',type:'cbs',title:'Congregation Bible Study',min:30,task:'wcg chap. 18'}],
+opening:'Good evening, everyone. When a trial goes on longer than we expected, what keeps us from giving out? We finish Lamentations tonight, and the opening talk draws on Jeremiah’s own experience to show how appreciating what Jehovah has already done, and trusting him for each new day, can help us wait patiently. In Spiritual Gems, listen for why enduring hardship while we are young can actually turn out for our good. Our student assignments include offering a tract to someone we meet informally and a talk reminding older ones how much they mean to the congregation. If you have ever wondered whether you still have much to offer, that talk is for you. Then under Living as Christians we’ll focus on our caregivers, those who quietly look after sick or aging loved ones, and how the rest of us can help lighten their load.',
+review:'Tonight’s program reminded us that our trials won’t last forever. When we stop to appreciate what Jehovah has already done for us and trust him for the day ahead, we find the strength to wait patiently. We also considered how much our caregivers give of themselves. This week, why not ask one of them how they’re doing and look for a practical way to help?',
+preview:'Next week we begin the book of Ezekiel, reading chapters 1 and 2. The opening talk, “Keep Pace With Jehovah’s Celestial Chariot,” explains what Ezekiel’s vision teaches us about the heavenly part of Jehovah’s organization, and it invites each of us to ask what it takes to keep up with it.'},
+{id:'2026-11-30',label:'Nov 30–Dec 6',reading:'Ezekiel 1–2',songs:[65,63,134],wol:'https://wol.jw.org/en/wol/d/r1/lp-e/202026405',
+parts:[
+{n:1,sec:'tre',type:'talk',title:'Keep Pace With Jehovah’s Celestial Chariot',min:10,points:['The chariot represents the heavenly part of Jehovah’s organization; it is fast and maneuverable (Eze 1:16-18; rr 37-38 ¶18-19)','Jehovah controls its movement (Eze 1:20, 26-28; rr 38-39 ¶21-24)','For meditation: What must I do to keep pace with the celestial chariot?','Video: Introduction to Ezekiel']},
+{n:2,sec:'tre',type:'gems',title:'Spiritual Gems',min:10,points:['Eze 1:6, 10: What do the four faces of each cherub illustrate? (rr 43 ¶5; 45 ¶13; 48 ¶14)','What spiritual gems have you found in this week’s reading?']},
+{n:3,sec:'tre',type:'reading',title:'Bible Reading',min:4,task:'Ezekiel 2:1-10',th:2},
+{n:4,sec:'min',type:'student',title:'Starting a Conversation',min:3,setting:'House to house',task:'Offer a Bible study.',lmd:[3,3],assist:true},
+{n:5,sec:'min',type:'student',title:'Making Disciples',min:5,setting:'',task:'Encourage a Bible student dealing with family opposition.',lmd:[11,5],assist:true},
+{n:6,sec:'min',type:'stalk',title:'Talk',theme:'God’s Kingdom Will Replace Human Governments',min:4,task:'lmd appendix A point 22',th:6},
+{n:7,sec:'liv',type:'lac',title:'Local Needs',min:15,task:'Local needs.'},
+{n:8,sec:'liv',type:'cbs',title:'Congregation Bible Study',min:30,task:'wcg chap. 19'}],
+opening:'Good evening, brothers and sisters. Tonight we open the book of Ezekiel with one of the most striking visions in the Bible, an enormous celestial chariot that moves faster than anything on earth. The opening talk will explain what that chariot represents and leave each of us with a question to think about: am I keeping pace with it? In Spiritual Gems we’ll consider why each cherub had four different faces. Our demonstrations include an encouraging scene in which a Bible student faces opposition from his family, something many of us can relate to, and a student talk on how God’s Kingdom will replace human governments. Under Living as Christians, the elders will address our local needs. Keep that question about keeping pace in mind as the program unfolds.',
+review:'Ezekiel’s vision gave us much to think about tonight. Jehovah is fully in control of his organization, and it keeps moving forward. Keeping pace with it means staying close to the direction we receive and being ready to adjust. As you think back on the program, ask yourself what one adjustment might help you keep up this week.',
+preview:'Next week we read Ezekiel chapters 3 and 4. The opening talk, “Why We Preach Fearlessly,” shows where our strength comes from and why our message is worth sharing even when people don’t want to listen. It should be an encouraging meeting for everyone who shares in the ministry.'},
+{id:'2026-12-07',label:'December 7–13',reading:'Ezekiel 3–4',songs:[71,161,7],wol:'https://wol.jw.org/en/wol/d/r1/lp-e/202026406',
+parts:[
+{n:1,sec:'tre',type:'talk',title:'Why We Preach Fearlessly',min:10,points:['Our strength and support come from Jehovah (Eze 3:8, 9; w22.11 5 ¶10-11)','Our message is from Jehovah (Eze 3:10, 11; bt 134 ¶7)','Our efforts are lifesaving (Eze 3:18, 19; 1Ti 4:16; w18.05 19 ¶8-9)']},
+{n:2,sec:'tre',type:'gems',title:'Spiritual Gems',min:10,points:['Eze 4:12-15: What do we learn from Jehovah’s willingness to listen to Ezekiel? (w94 8/1 13 ¶14-15)','What spiritual gems have you found in this week’s reading?']},
+{n:3,sec:'tre',type:'reading',title:'Bible Reading',min:4,task:'Ezekiel 3:16-27',th:2},
+{n:4,sec:'min',type:'student',title:'Starting a Conversation',min:3,setting:'House to house',task:'Share a Bible truth, such as one from appendix A of the Love People brochure.',lmd:[1,5],assist:true},
+{n:5,sec:'min',type:'student',title:'Starting a Conversation',min:4,setting:'Public witnessing',task:'The person has heard that the congregation is considered a cult.',lmd:[4,4],assist:true},
+{n:6,sec:'min',type:'student',title:'Making Disciples',min:5,setting:'',task:'Talk to your student about cleanliness.',lmd:[12,4],assist:true},
+{n:7,sec:'liv',type:'lac',title:'Local Needs',min:15,task:'Local needs.'},
+{n:8,sec:'liv',type:'cbs',title:'Congregation Bible Study',min:30,task:'wcg chap. 20'}],
+opening:'Good evening, everyone. Have you ever hesitated at a door because you weren’t sure how the householder would react? This week’s reading shows Jehovah preparing Ezekiel for a hard assignment among stubborn people, and the opening talk will give us solid reasons why we can preach without fear. In Spiritual Gems, look for what we learn from Jehovah’s willingness to listen when Ezekiel spoke up. Our field ministry parts include a public witnessing scene where the person has heard that our congregation is a cult, so pay attention to how the publisher responds calmly, and a Bible study where the teacher kindly raises the subject of cleanliness. Then the elders will cover our local needs under Living as Christians. By the end of the evening we should feel better equipped for the ministry this weekend.',
+review:'Tonight we were reminded that we don’t preach in our own strength. Jehovah made Ezekiel firm for his assignment, and he does the same for us. The message we carry is his, and our efforts can truly save lives. That’s a good thought to take with us into the ministry this weekend.',
+preview:'Next week we read Ezekiel chapters 5 and 6. The opening talk, “Idolaters Break Jehovah’s Heart,” shows how deeply Jehovah feels when his people turn away from him. Under Living as Christians, we’ll discuss why we refrain from nationalistic ceremonies and how families can prepare ahead of time.'},
+{id:'2026-12-14',label:'December 14–20',reading:'Ezekiel 5–6',songs:[49,153,133],wol:'https://wol.jw.org/en/wol/d/r1/lp-e/202026407',
+parts:[
+{n:1,sec:'tre',type:'talk',title:'Idolaters Break Jehovah’s Heart',min:10,points:['Jehovah’s people became steeped in idolatry (Eze 5:11)','Their idolatry made Jehovah feel brokenhearted (Eze 6:9; w04 5/15 6 ¶2-3)','Christians must “flee from idolatry” (1Co 10:14; rr 54 ¶9)']},
+{n:2,sec:'tre',type:'gems',title:'Spiritual Gems',min:10,points:['Eze 5:1, 2: What was the significance of Ezekiel’s actions? (rr 63 ¶6)','What spiritual gems have you found in this week’s reading?']},
+{n:3,sec:'tre',type:'reading',title:'Bible Reading',min:4,task:'Ezekiel 6:1-10',th:5},
+{n:4,sec:'min',type:'student',title:'Starting a Conversation',min:3,setting:'Public witnessing',task:'The person wants to argue.',lmd:[4,5],assist:true},
+{n:5,sec:'min',type:'student',title:'Following Up',min:4,setting:'House to house',task:'Feature a magazine on the topic of the previous conversation.',lmd:[9,4],assist:true},
+{n:6,sec:'min',type:'disc',title:'What Would You Say?',min:5,task:'Discussion. Briefly review lmd lesson 1 point 4b, refer to the picture, and ask what could be said to start a conversation and which Bible truth might be shared.'},
+{n:7,sec:'liv',type:'lac',title:'Why Refrain From Nationalistic Ceremonies?',min:15,task:'Discussion based on Mt 4:10. Video: Maintain Neutrality at Public Events, then discuss good examples to imitate, how families can prepare, and helpful information from the organization.'},
+{n:8,sec:'liv',type:'cbs',title:'Congregation Bible Study',min:30,task:'wcg chap. 21'}],
+opening:'Good evening, brothers and sisters. How does Jehovah feel when people he loves turn away from him? This week’s reading in Ezekiel gives us a rare look into his heart, and the opening talk shows why our loyalty really matters to him. In Spiritual Gems we’ll consider what Ezekiel was illustrating when he shaved his head and beard. Our demonstrations include a conversation with someone who just wants to argue, which may be more familiar than we’d like, and a return visit that features a magazine. Then under Living as Christians we’ll discuss why we refrain from nationalistic ceremonies, with practical suggestions for how families can prepare ahead of time. Parents especially will want to listen for those.',
+review:'Tonight we saw that idolatry didn’t just break Jehovah’s law, it broke his heart, and our loyalty brings him real joy. We also considered how to keep our neutrality at public events in a respectful way. If you have children, this week could be a good time to talk through what they would do in those situations.',
+preview:''}
+];
+
+const P='chair1:';
+const ls={get(k,d){try{const v=localStorage.getItem(P+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}}};
+
+const docId=k=>k.replace(/[^A-Za-z0-9_\-.~@+]/g,'-');
+let pending=0;
+function syncUi(s,e){const el=$('sync');if(!el)return;
+  if(s==='saving'){el.textContent='Saving…';el.className='sync'}
+  else if(s==='saved'){if(pending<=0){el.textContent='All changes saved';el.className='sync ok'}}
+  else if(s==='slow'){el.textContent='Still connecting…';el.className='sync warn'}
+  else if(s==='local'){el.textContent='Saved on this iPad';el.className='sync warn'}
+  else if(s==='offline'){el.textContent='Offline · notes kept, will save when connected';el.className='sync warn'}
+  else if(s==='error'){el.textContent=e&&e.code==='quota_exceeded'?'Storage full':'Not saved yet, retrying';el.className='sync bad'}}
+const kv={c:{},db:null,q:{},t:{},
+  get(k,d){return k in this.c?this.c[k]:ls.get(k,d)},
+  set(k,v){this.c[k]=v;ls.set(k,v);if(!this.db)return;clearTimeout(this.t[k]);syncUi('saving');this.t[k]=setTimeout(()=>this.push(k),600)},
+  dirty:new Set(),
+  push(k){const v=this.c[k];this.dirty.add(k);if(!navigator.onLine){syncUi('offline');return}pending++;this.q[k]=(this.q[k]||Promise.resolve()).then(()=>this.db.doc('state/'+docId(k)).set({k,v:JSON.stringify(v??null)})).then(()=>{pending--;if(this.c[k]===v)this.dirty.delete(k);syncUi(this.dirty.size?'saving':'saved')},e=>{pending--;syncUi(navigator.onLine?'error':'offline',e)})},
+  flush(){if(!this.db||!navigator.onLine)return;for(const k of [...this.dirty])this.push(k)}
+};
+window.addEventListener('online',()=>{syncUi('saving');kv.flush()});
+window.addEventListener('offline',()=>syncUi('offline'));
+setInterval(()=>{if(kv.dirty.size)kv.flush()},20000);
+window.addEventListener('pagehide',()=>{for(const k in kv.t){clearTimeout(kv.t[k]);kv.push(k)}kv.t={}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){for(const k in kv.t){clearTimeout(kv.t[k]);kv.push(k)}kv.t={}}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+
+function weeks(){const c=kv.get('weeks',[]);const all=[...BUILT];for(const w of c)if(!all.find(x=>x.id===w.id))all.push(w);return all.sort((a,b)=>a.id.localeCompare(b.id))}
+let WK=weeks();
+const today=new Date();
+const todayId=today.toISOString().slice(0,10);
+let W=WK.filter(w=>w.id<=todayId).pop()||WK[0];
+let S;
+const blank=()=>({names:{},scripts:{},notes:{},concl:'review',audNotes:'',done:{},hl:{},hlt:{}});
+function loadS(){let d={};try{d=JSON.parse(JSON.stringify(kv.get('w:'+W.id,{})||{}))}catch(e){}S=Object.assign(blank(),d);for(const f of ['names','scripts','notes','done','hl','hlt'])S[f]=Object.assign({},S[f]||{})}
+const save=()=>kv.set('w:'+W.id,S);
+loadS();
+const nextW=()=>WK[WK.indexOf(W)+1];
+const prevW=()=>WK[WK.indexOf(W)-1];
+
+const nm=id=>S.names[id]?.name||'';
+const as=id=>S.names[id]?.assistant||'';
+const pid=p=>'p'+p.n;
+
+function steps(){return [{id:'open',sec:'open',title:'Opening comments',min:1,plan:6},...W.parts.map(p=>({id:pid(p),sec:p.sec,title:p.type==='stalk'?p.theme:p.title,min:p.min,plan:p.min+((p.type==='reading'||p.type==='student'||p.type==='stalk')?1:0)+(p.sec==='liv'&&p.n===firstOf('liv')?4:0)+(p.n===1?.5:0),p})),{id:'close',sec:'close',title:'Concluding comments',min:3,plan:8}]}
+const firstOf=sec=>W.parts.find(q=>q.sec===sec)?.n;
+
+const qt=t=>/[?!]$/.test(t)?`“${t}”`:`“${t}.”`;
+function intro(p){
+  const n=nm(pid(p))||'____',a=as(pid(p))||'____',first=firstOf(p.sec)===p.n;
+  let lead='';
+  if(first&&p.sec==='tre')lead='That brings us to the portion of our meeting called Treasures From God’s Word. ';
+  if(first&&p.sec==='min')lead='That takes us into the portion of our meeting called Apply Yourself to the Field Ministry. ';
+  if(first&&p.sec==='liv')lead=`That brings us to the portion of our meeting called Living as Christians. Please join in singing song number ${W.songs[1]}.\n\n(After the song) `;
+  const set=p.setting?`, ${p.setting.toLowerCase()}`:'';
+  switch(p.type){
+    case 'talk':return lead+`${n} will now give the talk entitled ${qt(p.title)}`;
+    case 'gems':return lead+`Next, ${n} will handle our Spiritual Gems.`;
+    case 'reading':return lead+`Our Bible reading this week is ${p.task}, and it will be read by ${n}.`;
+    case 'student':return lead+`${first?'Our first assignment is':'Next is'} ${p.setting?`“${p.title},” ${p.setting.toLowerCase()}`:`“${p.title}”`}. ${n} will be assisted by ${a}.`;
+    case 'stalk':return lead+`Next, ${n} will give a student talk entitled ${qt(p.theme)}`;
+    case 'disc':return lead+`Next, ${n} will lead the discussion ${qt(p.title)}`;
+    case 'lac':return lead+`${n} will now handle the part entitled ${qt(p.title)}`;
+    case 'cbs':return lead+`We now come to our Congregation Bible Study. ${n} will conduct it, and ${a} will be the reader.`;
+  }
+  return lead+p.title;
+}
+function genPreview(){const nw=nextW();if(!nw)return 'Next week’s program isn’t loaded yet. Add it on the Prepare tab, or type your preview here.';const t=nw.parts[0];return `Next week we’ll read ${nw.reading}. The opening talk is entitled “${t.title}.”`+(nw.parts.find(p=>p.sec==='liv')?` Under Living as Christians we’ll consider “${nw.parts.find(p=>p.sec==='liv').title}.”`:'')}
+function def(k){
+  if(k.startsWith('open:')){const s=k.slice(5),o=OPEN[W.id];if(o)return o[s]||'';return s==='intro'?(W.opening||''):''}
+  if(k==='review')return W.review||'';
+  if(k==='audience')return AUD;
+  if(k==='custom')return '';
+  if(k==='preview')return W.preview||genPreview();
+  if(k==='closingLine')return `Let’s close our meeting by singing song number ${W.songs[2]}. Afterward, ${nm('close')||'____'} will offer the prayer.`;
+  if(k.startsWith('intro:')){const p=W.parts.find(q=>pid(q)===k.slice(6));return p?intro(p):''}
+  return '';
+}
+const scr=k=>S.scripts[k]??def(k);
+function setScr(k,v){if(v===def(k))delete S.scripts[k];else S.scripts[k]=v;save()}
+
+function chipsFor(p){
+  const fin='Finished on time';
+  if(p.type==='reading')return [TH[p.th],'Read accurately','Natural and conversational','Clear pronunciation','Good pace and pauses',fin];
+  if(p.type==='stalk')return [TH[p.th],'Clear main points','Scriptures explained well','Good eye contact','Warm, upbuilding tone',fin];
+  return [LMD[p.lmd[0]],'Showed real interest','Natural, unscripted feel','Listened and adapted','Used a scripture well','Good use of the tool or video',fin];
+}
+const isStudent=p=>p&&(p.type==='reading'||p.type==='student'||p.type==='stalk');
+const studyLabel=p=>p.lmd?`lmd lesson ${p.lmd[0]} point ${p.lmd[1]} · ${LMD[p.lmd[0]]}`:`th study ${p.th} · ${TH[p.th]}`;
+const studyUrl=p=>p.lmd?lmdUrl(p.lmd[0]):thUrl;
+
+/* ---- capabilities ---- */
+let sample=null;
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}aiUi()})();
+function aiUi(){const on=!!sample;if($('ptAll'))$('ptAll').hidden=!on;$('impBtn').parentElement.hidden=!on;$('addFromTxt').hidden=!on;$('addImg').parentElement.hidden=!on;$('impNote').textContent=on?'Import a screenshot of your congregation’s schedule and the names fill in below. Check them, and change any name at any time, for example when someone cancels.':'Type the names below. You can change any name at any time, for example when someone cancels.';if(cur)renderNow()}
+async function ask(prompt,images){
+  const opts=images&&images.length?{images}:{};
+  if(typeof sample.json==='function'){try{return await sample.json(prompt,opts)}catch(e){if(e&&e.code)throw e}}
+  const r=await sample(prompt,opts);const m=(r.text||'').match(/\{[\s\S]*\}/);if(!m)throw new Error('No JSON');return JSON.parse(m[0]);
+}
+function slices(file){return new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=async()=>{
+  const W0=img.width,H0=img.height,cw=Math.min(W0,1400),sc=cw/W0,tileH=Math.round(W0*1.3),step=Math.round(tileH*0.92),out=[];
+  for(let y=0;y<H0;y+=step){const hh=Math.min(tileH,H0-y);if(hh<40&&out.length)break;const c=document.createElement('canvas');c.width=cw;c.height=Math.round(hh*sc);c.getContext('2d').drawImage(img,0,y,W0,hh,0,0,c.width,c.height);out.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.9)));if(y+hh>=H0)break}
+  URL.revokeObjectURL(u);res(out)};img.onerror=rej;img.src=u})}
+async function readAll(prompt,imgs){
+  let msgs=[{role:'user',content:prompt}],text='';
+  for(let k=0;k<4;k++){const r=await sample(msgs,{images:imgs,modelTier:'quick',cache:false});const part=(r.text||'');text+=part;if(!r.truncated)break;msgs=[{role:'user',content:prompt},{role:'assistant',content:text},{role:'user',content:'Continue exactly where you stopped. Do not repeat anything.'}]}
+  return text.trim();
+}
+function shrink(file,max=1600){return new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.85);c.toBlob(b=>res({blob:b,data:d}),'image/jpeg',.85)};img.onerror=rej;img.src=u})}
+
+/* ---- screenshot store (IndexedDB) ---- */
+let dbp=null;const mem={};
+function idb(){if(dbp)return dbp;dbp=new Promise(r=>{try{const q=indexedDB.open('chair1',1);q.onupgradeneeded=()=>q.result.createObjectStore('shots');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});return dbp}
+const shc={};
+async function small(f){let r=await shrink(f,1400);if(r.data.length>240000)r=await shrink(f,1000);return r.data}
+async function shotsGet(k){if(kv.db){if(shc[k])return shc[k].slice();try{const s=await kv.db.collection('shots').where('key','==',k).get();shc[k]=s.docs.map(d=>d.data()).sort((a,b)=>a.i-b.i).map(x=>x.data);return shc[k].slice()}catch(e){return []}}const d=await idb();if(!d)return mem[k]||[];return new Promise(r=>{try{const g=d.transaction('shots').objectStore('shots').get(k);g.onsuccess=()=>r(g.result||[]);g.onerror=()=>r([])}catch(e){r([])}})}
+async function shotsSet(k,v){if(kv.db){shc[k]=v.slice();pending++;syncUi('saving');try{const s=await kv.db.collection('shots').where('key','==',k).get();for(const d of s.docs)await kv.db.doc('shots/'+d.id).delete();for(let i=0;i<v.length;i++)await kv.db.collection('shots').doc(docId(k)+'-'+Date.now().toString(36)+'-'+i).set({key:k,i,data:v[i]});pending--;syncUi('saved')}catch(e){pending--;syncUi('error',e)}return}const d=await idb();if(!d){mem[k]=v;return}return new Promise(r=>{try{const t=d.transaction('shots','readwrite');t.objectStore('shots').put(v,k);t.oncomplete=r;t.onerror=r}catch(e){mem[k]=v;r()}})}
+const nextKey=()=>nextW()?nextW().id:'after-'+W.id;
+
+/* ---- timers ---- */
+let cur='open',stepAt=Date.now(),T=null,mtg=kv.get('mtg',null);
+if(mtg&&mtg.week!==W.id)mtg=null;
+const fmt=s=>{const n=Math.abs(Math.round(s));return (s<0?'+':'')+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+const hm=d=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+function tick(){
+  $('clk').textContent=hm(new Date());
+  const st=steps(),i=st.findIndex(s=>s.id===cur);
+  if(mtg){
+    const total=st.reduce((a,s)=>a+s.plan,0);
+    const planEnd=mtg.at+total*60000;
+    const into=(Date.now()-stepAt)/60000;
+    const rem=Math.max(0,st[i].plan-into)+st.slice(i+1).reduce((a,s)=>a+s.plan,0);
+    const proj=Date.now()+rem*60000,d=Math.round((proj-planEnd)/60000);
+    $('proj').innerHTML=`Ends about ${hm(new Date(proj))} · <span class="${d>0?'late':'ontime'}">${d>0?d+' min over':'on time'}</span>`;
+    $('startMtg').textContent='End meeting';
+  }else{$('proj').textContent='Meeting not started';$('startMtg').textContent='Start meeting'}
+}
+setInterval(tick,500);
+
+/* ---- render live ---- */
+function renderJump(){
+  const j=$('jump');if(!j)return;const st=steps();let last='',o='';
+  for(const s of st){
+    if(s.sec!==last){if(last)o+='</optgroup>';o+=`<optgroup label="${esc(SECN[s.sec])}">`;last=s.sec}
+    const who=s.p?nm(s.id):'';
+    o+=`<option value="${s.id}">${s.p?s.p.n+'. ':''}${esc(s.p?(s.p.type==='stalk'?'Talk':s.p.title):s.title)}${who?' · '+esc(who):''}</option>`;
+  }
+  j.innerHTML=o+'</optgroup>';j.value=cur;j.hidden=mode()!=='live';
+}
+function renderRail(){renderJump();
+  const st=steps();let last='';
+  $('rail').innerHTML='<ol>'+st.map(s=>{
+    let h='';if(s.sec!==last&&SECN[s.sec]&&(s.sec==='tre'||s.sec==='min'||s.sec==='liv')){h=`<li class="sec-h" style="--sec:${SECC[s.sec]}">${SECN[s.sec]}</li>`}last=s.sec;
+    const who=s.id==='open'?(nm('open')?'Prayer: '+nm('open'):''):s.id==='close'?(nm('close')?'Prayer: '+nm('close'):''):[nm(s.id),as(s.id)].filter(Boolean).join(' & ');
+    return h+`<li style="--sec:${SECC[s.sec]}" class="${S.done[s.id]?'done':''}"><button data-go="${s.id}" aria-current="${s.id===cur}"><span class="dot"></span><span class="t">${s.p?s.p.n+'. ':''}${esc(s.title)}</span><span class="m">${s.min}m</span><span class="who">${esc(who)}</span></button></li>`}).join('')+'</ol>';
+  try{document.querySelector('#rail [aria-current=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}
+}
+function nameInputs(id,assist,alab){return `<div class="row"><label>${id==='open'||id==='close'?'Prayer by':'Name'}<input data-name="${id}" data-f="name" value="${esc(nm(id))}" autocomplete="off"></label>${assist?`<label>${alab}<input data-name="${id}" data-f="assistant" value="${esc(as(id))}" autocomplete="off"></label>`:''}</div>`}
+function rdBox(o){const v=o.text||'',ed=!v.trim();
+  return `<div class="rdb${ed?' editing':''}"><div class="lbl">${o.label}<span class="row" style="gap:6px;flex-wrap:nowrap">${o.btns||''}<button class="ghost" data-rdedit="1">${ed?'Done':'Edit'}</button></span></div><div class="say rd" data-hl="${o.hl}"${ed?' hidden':''}>${esc(v)}</div><textarea ${o.ta} rows="${o.rows||3}"${o.ph?` placeholder="${esc(o.ph)}"`:''}${ed?'':' hidden'}>${esc(v)}</textarea></div>`}
+const scrBox=(k,label,rows=4,reset=true)=>rdBox({hl:'s:'+k,text:scr(k),ta:`class="say" data-scr="${k}"`,label,rows,btns:reset?`<button class="ghost" data-reset="${k}">Reset</button>`:''});
+const sayBox=(k,rows=4)=>scrBox(k,'<span>Say this</span>',rows);
+
+function renderNow(){
+  const st=steps(),i=st.findIndex(s=>s.id===cur),s=st[i],p=s.p;
+  document.documentElement.style.setProperty('--sec',SECC[s.sec]);
+  let h=`<div class="band"><div><div class="secname">${SECN[s.sec]}</div><h2 data-hl="t:${s.id}">${p?p.n+'. ':''}${esc(p?(p.type==='stalk'?p.title+': '+p.theme:p.title):s.title)}</h2><div class="meta">${timeLine(s)}</div>${p?asgCard(p):''}</div>${upNext(st,i)}</div><div class="body">`;
+  if(s.id==='open'){
+    h+=`<div class="songb" data-hl="sg:open"><span class="k">Opening song and prayer</span><b>Song ${W.songs[0]}${SONGS[W.songs[0]]?' · '+esc(SONGS[W.songs[0]][0]):''}</b>${SONGS[W.songs[0]]?`<span class="sc">${esc(SONGS[W.songs[0]][1])}</span>`:''}<span class="pr">Prayer: ${esc(nm('open')||'not assigned')}</span></div>`+nameInputs('open')+`<div class="lbl"><span>Say this</span></div>`+openBlocks()
+  }else if(s.id==='close'){
+    h+=`<label>Concluding style<select id="cMode"><option value="review">Review the main points</option><option value="audience">Ask the audience</option><option value="custom">My own words</option></select></label>`;
+    if(S.concl==='review')h+=sayBox('review',5);
+    if(S.concl==='audience')h+=sayBox('audience',3);
+    if(S.concl==='custom')h+=sayBox('custom',4);
+    h+=scrBox('preview','<span>Next week’s preview</span>',4);
+    h+=annBox('bann','Branch announcements')+annBox('ann','Local announcements');
+    h+=nextCast();
+    h+=nameInputs('close')+scrBox('closingLine','<span>Then say</span>',2);
+  }else{
+    const alab=p.type==='cbs'?'Reader':'Assistant';
+    h+=nameInputs(s.id,p.assist||p.type==='cbs',alab)+sayBox('intro:'+s.id,3);
+    if(isStudent(p))h+=counselCard(p);
+  }
+  h+=turnBanner(st,i);if(st[i+1])h+=upNext(st,i,'low');
+  h+=`</div><div class="nav"><button data-nav="-1" ${i===0?'disabled':''}>Back</button><button data-nav="1" class="pri" ${i===st.length-1?'disabled':''}>${i===st.length-1?'End of program':'Next: '}${i<st.length-1?esc(st[i+1].p?st[i+1].p.n+'. '+(st[i+1].p.type==='stalk'?'Talk':st[i+1].p.title):st[i+1].title)+(st[i+1].p&&nm(st[i+1].id)?' · '+esc(nm(st[i+1].id)):''):''}</button></div>`;
+  hlHide();$('now').innerHTML=h;
+  fit();hlPaintAll($('now'));
+  if($('cMode'))$('cMode').value=S.concl;
+  tick();
+}
+const fit=()=>document.querySelectorAll('textarea').forEach(t=>{if(t.offsetParent){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}});
+function turnBanner(st,i){
+  const s=st[i],n=st[i+1];
+  if(!n)return `<div class="turn" data-hl="tb:${s.id}"><b>Closing song and prayer</b><span>${esc(songLine(W.songs[2]))}</span><small>Prayer: ${esc(nm('close')||'not assigned')}</small></div>`;
+  if(n.sec===s.sec||s.id==='open')return '';
+  if(n.sec==='liv')return `<div class="turn" data-hl="tb:${s.id}"><b>Moving into Living as Christians</b><span>${esc(songLine(W.songs[1]))}</span></div>`;
+  if(n.sec==='close')return `<div class="turn" data-hl="tb:${s.id}"><b>Moving into the concluding comments</b><span>Then ${esc(songLine(W.songs[2]))}</span><small>Closing prayer: ${esc(nm('close')||'not assigned')}</small></div>`;
+  return `<div class="turn" data-hl="tb:${s.id}"><b>Moving into ${esc(SECN[n.sec])}</b></div>`;
+}
+function kindOf(p){
+  return {talk:'Treasures talk',gems:'Spiritual Gems',reading:'Bible reading',stalk:'Student talk',disc:'Discussion',lac:'Living as Christians part',cbs:'Congregation Bible Study'}[p.type]||(p.title+(p.setting?` (${p.setting.toLowerCase()})`:''));
+}
+function sched(){
+  const [hh,mm]=String(kv.get('start','19:00')).split(':').map(Number);const T0=(hh||19)*60+(mm||0),o={};
+  let t=T0+5;o.open=[t,t+1];t+=1;
+  const tre=W.parts.filter(p=>p.sec==='tre'),mn=W.parts.filter(p=>p.sec==='min'),lv=W.parts.filter(p=>p.sec==='liv');
+  for(const p of tre){o[pid(p)]=[t,t+p.min];t+=p.min+(isStudent(p)?1:0)}
+  const c=T0+105-6;o.close=[c-3,c];let L=c-3-lv.reduce((a,p)=>a+p.min,0);
+  const livStart=c-3-lv.reduce((a,p)=>a+p.min,0);for(const p of lv){o[pid(p)]=[L,L+p.min];L+=p.min}
+  o.minBlock=[t,livStart-4];for(const p of mn){o[pid(p)]=[t,t+p.min];t+=p.min+(isStudent(p)?1:0)}
+  return o;
+}
+const hm2=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return `${((h+11)%12)+1}:${String(mi).padStart(2,'0')}`};
+function timeLine(s){
+  const S2=sched(),r=S2[s.id];if(!r)return `${s.min} min`;
+  if(s.sec==='min'&&S2.minBlock){const[b0,b1]=S2.minBlock;return `${s.min} min · Field Ministry ${hm2(b0)}–${hm2(b1)}<span class="offby">Section ends ${hm2(b1)}</span>`}
+  const lab=s.id==='open'?'Comments end':s.id==='close'?'Ends':'Off by';
+  return `${s.min} min · ${hm2(r[0])}–${hm2(r[1])}<span class="offby">${lab} ${hm2(r[1])}</span>`;
+}
+const slot=id=>{const r=sched()[id];return r?r:null};
+function upNext(st,i,v=''){
+  const n=st[i+1];
+  if(!n)return `<aside class="upnext ${v}" data-v="${v}" style="--nx:var(--ink)"><span class="k">Last</span><b>Song ${W.songs[2]} and prayer</b><span class="who${nm('close')?'':' miss'}">${esc(nm('close')||'Prayer not assigned')}</span></aside>`;
+  const p=n.p;
+  if(!p)return `<aside class="upnext ${v}" data-v="${v}" style="--nx:var(--ink)"><span class="k">Up next</span><b>Concluding comments</b><span class="sub">You, then song ${W.songs[2]}</span><span class="who${nm('close')?'':' miss'}">${esc(nm('close')?'Closing prayer: '+nm('close'):'Closing prayer not assigned')}</span><span class="m">${n.min} min${slot("close")?" · starts "+hm2(slot("close")[0]):""}</span></aside>`;
+  const subj={talk:`“${p.title}”`,reading:p.task,stalk:`“${p.theme}”`,disc:`“${p.title}”`,lac:`“${p.title}”`,cbs:p.task,gems:'',student:p.task}[p.type]||'';
+  const a=nm(n.id),b=(p.assist||p.type==='cbs')?as(n.id):'';
+  const who=[a,b].filter(Boolean).join(p.type==='cbs'?' · reader ':' & ');
+  const song=p.sec==='liv'&&p.n===firstOf('liv')?`<span class="sub">Song ${W.songs[1]} first</span>`:'';
+  return `<aside class="upnext ${v}" data-v="${v}" style="--nx:${SECC[n.sec]}"><span class="k">Up next · part ${p.n}</span><b>${esc(kindOf(p))}</b>${subj?`<span class="sub cl">${esc(subj)}</span>`:''}${song}<span class="who${a?'':' miss'}">${esc(who||'Name not entered')}</span><span class="m">${n.min} min${slot(n.id)&&!(p.sec==="min"&&p.n!==firstOf("min"))?" · starts "+hm2(slot(n.id)[0]):""}</span></aside>`;
+}
+const ptKey=p=>p.lmd?`lmd-${p.lmd[0]}-${p.lmd[1]}`:`th-${p.th}`;
+const PT=()=>kv.get('pts',{});
+function ptBlock(p,where){
+  const key=ptKey(p),t=PT()[key];
+  const shotBtn=lab=>`<span class="file"><button>${lab}</button><input type="file" accept="image/*" multiple data-ptimg="${key}" aria-label="Screenshots of the study point"></span>`;
+  if(t)return `<div class="lbl"><span>Study point · ${esc(studyLabel(p))}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${sample&&where==='prep'?shotBtn('Redo from screenshots'):''}<button class="ghost" data-ptedit="${key}">Edit</button></span></div><div class="ptext" data-ptshow="${key}" data-hl="pt:${key}">${esc(t)}</div><textarea data-pt="${key}" rows="5" hidden>${esc(t)}</textarea>`;
+  return `<div class="lbl"><span>Study point · ${esc(studyLabel(p))}</span></div><textarea data-pt="${key}" rows="4" placeholder="Paste the wording of this point from JW Library or wol.jw.org. It's saved, so you only do this once for each point."></textarea>${sample?`<div class="row" style="align-items:center">${shotBtn('Read it from screenshots')}<span class="muted">You can pick several screenshots at once if the point runs long.</span></div>`:''}`;
+}
+function verseBlock(p,N){
+  const m=(p.task||'').match(/^(.*?)(\d+):(\d+)\s*[-–]\s*(\d+)/);
+  let chips='';
+  if(m){const book=m[1].trim(),ch=m[2];for(let v=+m[3];v<=+m[4];v++){const ref=`${book} ${ch}:${v}`;chips+=`<button data-verse="${esc(ref)}" aria-pressed="${N.verse===ref}">${v}</button>`}}
+  return `<div class="vbox"><div class="lbl"><span>Verse that stood out${m?` · ${esc(m[1].trim())} ${m[2]}`:''}</span>${N.verse?`<span class="vsel">${esc(N.verse)}</span>`:''}</div>
+  ${chips?`<div class="chips vchips">${chips}</div>`:`<input data-note="verse" value="${esc(N.verse||'')}" placeholder="Verse">`}
+  <label>Words from that verse<textarea data-note="vwords" rows="2" placeholder="Type the words they read especially well">${esc(N.vwords||'')}</textarea></label>
+  <label>Why it stood out<textarea data-note="vwhy" rows="2" placeholder="For example, slowed down and lowered the pitch to convey sorrow">${esc(N.vwhy||'')}</textarea></label></div>`;
+}
+function asgCard(p){
+  let main='',extra='';
+  if(p.type==='reading'){main=`Read ${esc(p.task)}`;extra=`<span class="asgk" data-hl="ak:${pid(p)}">Study point: ${esc(studyLabel(p))}</span>`}
+  else if(p.type==='student'){main=`${p.setting?`<b>${esc(p.setting)}.</b> `:''}${esc(p.task)}`;extra=`<span class="asgk" data-hl="ak:${pid(p)}">Study point: ${esc(studyLabel(p))}</span>`}
+  else if(p.type==='stalk'){main=`Theme: “${esc(p.theme)}”${p.task?` <span class="asgsrc">(${esc(p.task)})</span>`:''}`;extra=`<span class="asgk" data-hl="ak:${pid(p)}">Study point: ${esc(studyLabel(p))}</span>`}
+  else if(p.type==='cbs'){main=esc(p.task)+(as(pid(p))?` · Reader: <b>${esc(as(pid(p)))}</b>`:'')}
+  else if(p.type==='talk'||p.type==='gems'){main=''}
+  else main=esc(p.task||'');
+  const pts=p.points?'<ul>'+p.points.map((x,i)=>`<li data-hl="ap:${pid(p)}:${i}">${esc(x)}</li>`).join('')+'</ul>':'';
+  const lab=p.type==='talk'?'Main points':p.type==='gems'?'Questions':'The assignment';
+  return `<section class="asg"><span class="asgl">${lab}</span>${main?`<div class="asgt" data-hl="a:${pid(p)}">${main}</div>`:''}${pts}${extra}</section>`;
+}
+function counselCard(p){
+  const k=pid(p),N=S.notes[k]||{chips:[]};
+  return `<section class="card" style="--sec:var(--ok)"><div class="lbl"><h3>Counsel for ${esc(nm(k)||'the student')}</h3><a class="pt" href="${studyUrl(p)}" target="_blank" rel="noopener">${esc(studyLabel(p))}</a></div>
+  ${ptBlock(p)}
+  <div class="chips">${chipsFor(p).map(c=>`<button data-chip="${esc(c)}" aria-pressed="${N.chips.includes(c)}">${esc(c)}</button>`).join('')}</div>
+  ${p.type==='reading'?verseBlock(p,N):''}
+  <label>What they did well<textarea data-note="well" rows="2" placeholder="Quick notes while you listen">${esc(N.well||'')}</textarea></label>
+  <label>One thing to keep working on (optional)<textarea data-note="work" rows="2">${esc(N.work||'')}</textarea></label>
+  ${sample?`<div class="row"><button id="shape">Shape my counsel</button><span class="muted">Turns your notes into about 40 seconds you can say.</span></div>`:''}
+  ${N.shaped?`<div class="shaped" data-hl="sh:${k}">${esc(N.shaped)}</div>`:''}</section>`;
+}
+async function renderRef(){
+  const a=await shotsGet(W.id);const has=a.length>0;
+  $('ref').hidden=!has;$('live').classList.toggle('noref',!has);
+  if(!has){$('ref').innerHTML='';return}
+  $('ref').innerHTML=`<h3>Your screenshots</h3><div class="thumbs" id="rThis"></div>${W.wol?`<p style="margin-top:10px"><a href="${W.wol}" target="_blank" rel="noopener">Open this week on wol.jw.org</a></p>`:''}`;
+  fillThumbs('rThis',W.id,false);
+}
+async function fillThumbs(el,key,del){const a=await shotsGet(key);const e=$(el);if(!e)return;e.innerHTML=a.length?a.map((x,i)=>`<button data-view="${key}|${i}" aria-label="View screenshot ${i+1}"><img src="${x}" alt="">${del?`<span class="x" data-del="${key}|${i}" role="button" aria-label="Remove">×</span>`:''}</button>`).join(''):'<span class="muted">None yet</span>'}
+function renderLive(){renderRail();renderNow();renderRef()}
+
+/* ---- render prep ---- */
+function annBox(k='ann',label='Local announcements'){
+  const v=S[k]||'';
+  return `<section class="ann"><div class="lbl"><span>${label}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${v?`<button class="ghost" data-annclear="${k}">Clear</button>`:''}${sample?`<span class="file"><button id="${k}Btn">${v?'Add another screenshot':'Import from screenshot'}</button><input type="file" class="annFile" data-k="${k}" accept="image/*" multiple aria-label="${label} screenshot"></span>`:''}</span></div>${rdBox({hl:'n:'+k,text:v,ta:`class="say annTxt" data-k="${k}"`,label:'',rows:3,ph:`Type or import ${label.toLowerCase()}`})}</section>`;
+}
+function nextCast(){
+  const nw=nextW();if(!nw)return '';
+  const T=Object.assign(blank(),kv.get('w:'+nw.id,{}));
+  const rows=nw.parts.filter(isStudent).map(p=>({p,id:pid(p)}));if(!rows.length)return '';
+  const any=rows.some(r=>T.names[r.id]?.name);
+  const li=rows.map(({p,id})=>{const n=T.names[id]||{};const who=[n.name,n.assistant].filter(Boolean).join(' & ');const stu=isStudent(p);
+    return `<li class="${stu?'stu':''}"><span>${p.n}. ${esc(p.type==='stalk'?'Student talk':kindOf(p))}</span><b>${esc(who||'—')}</b></li>`}).join('');
+  return `<section class="cast"><div class="lbl"><span>Next week’s students · ${esc(nw.label)}</span>${sample?`<span class="file"><button id="castBtn">${any?'Update from screenshot':'Add from screenshot'}</button><input type="file" id="castFile" accept="image/*" multiple aria-label="Next week's schedule screenshot"></span>`:''}</div>${any?`<ul class="castl">${li}</ul>`:`<p class="muted" style="margin:0">No names yet. Add a screenshot of next week’s schedule${sample?' here or':''} on the Prepare tab.</p>`}</section>`;
+}
+function renderNW(){
+  const nw=nextW(),box=$('nwBox');if(!box)return;
+  if(!nw){box.hidden=true;return}box.hidden=false;
+  $('nwTitle').textContent=`Next week's students · ${nw.label}`;
+  $('nwBtn').parentElement.hidden=!sample;
+  const T=Object.assign(blank(),kv.get('w:'+nw.id,{}));
+  const rows=[{id:'open',t:'Opening prayer'},...nw.parts.map(p=>({id:pid(p),t:p.n+'. '+(p.type==='stalk'?'Talk':p.title)})),{id:'close',t:'Closing prayer'}];
+  const filled=rows.filter(r=>T.names[r.id]?.name).length;
+  $('nwNote').textContent=filled?`${filled} of ${rows.length} parts filled for next week.`:(sample?'Add a screenshot of next week’s schedule and the names fill in for that week.':'Open next week to type its names.');
+  $('nwList').innerHTML=filled?'<ul class="nwl">'+rows.filter(r=>T.names[r.id]?.name).map(r=>`<li><span>${esc(r.t)}</span><b>${esc([T.names[r.id].name,T.names[r.id].assistant].filter(Boolean).join(' & '))}</b></li>`).join('')+'</ul>':'';
+}
+function renderPrep(){
+  hlHide();
+  const rows=[{id:'open',t:'Opening prayer',s:`Song ${W.songs[0]}`,m:''},...W.parts.map(p=>({id:pid(p),t:p.n+'. '+(p.type==='stalk'?'Talk: '+p.theme:p.title),s:[p.setting,p.th?'th '+p.th:'',p.lmd?`lmd ${p.lmd[0]}.${p.lmd[1]}`:''].filter(Boolean).join(' · '),m:p.min,a:p.assist||p.type==='cbs'})),{id:'close',t:'Closing prayer',s:`Song ${W.songs[2]}`,m:''}];
+  renderNW();
+  $('startTime').value=kv.get('start','19:00');
+  $('asg').innerHTML=rows.map(r=>`<tr><td data-hl="pg:${r.id}"><div class="pn">${esc(r.t)}</div><div class="ps">${esc(r.s)}</div></td><td>${r.m}</td><td><input data-name="${r.id}" data-f="name" value="${esc(nm(r.id))}" aria-label="Name for ${esc(r.t)}"></td><td>${r.a?`<input data-name="${r.id}" data-f="assistant" value="${esc(as(r.id))}" aria-label="Assistant or reader for ${esc(r.t)}">`:''}</td></tr>`).join('');
+  $('pOpen').innerHTML=openBlocks();$('pConcl').value=S.concl;$('pConclBoxes').innerHTML=scrBox('review','<span>Review of the main points</span>',5,false)+scrBox('audience','<span>Audience question</span>',3,false)+scrBox('custom','<span>My own words</span>',3,false)+scrBox('preview','<span>Preview of next week</span>',4,false);
+  $('wkList').innerHTML='<ul>'+WK.map(w=>`<li>${esc(w.label)} · ${esc(w.reading)} ${w.wol?`· <a href="${w.wol}" target="_blank" rel="noopener">wol</a>`:'· added by you'}</li>`).join('')+'</ul>';
+  const seen=new Set();$('ptList').innerHTML=W.parts.filter(isStudent).filter(p=>!seen.has(ptKey(p))&&seen.add(ptKey(p))).map(p=>`<div style="display:grid;gap:6px"><div class="muted">${p.n}. ${esc(p.type==='stalk'?'Talk':p.title)}</div>${ptBlock(p,'prep')}</div>`).join('');
+  fillThumbs('thThis',W.id,true);fillThumbs('thNext',nextKey(),true);
+  fit();hlPaintAll($('prep'));
+}
+const mode=()=>$('tabLive').getAttribute('aria-pressed')==='true'?'live':'prep';
+function render(){mode()==='live'?renderLive():renderPrep()}
+
+/* ---- events ---- */
+function fillWeeks(){$('week').innerHTML=WK.map(w=>`<option value="${w.id}">${esc(w.label)}${w.id===(WK.filter(x=>x.id<=todayId).pop()||{}).id?' (this week)':''}</option>`).join('');$('week').value=W.id}
+fillWeeks();
+$('week').onchange=e=>{W=WK.find(w=>w.id===e.target.value);loadS();cur='open';stepAt=Date.now();T=null;render()};
+function railUi(){const off=!!kv.get('norail',false);$('live').classList.toggle('norail',off);$('railBtn').textContent=off?'Show parts list':'Hide parts list';$('railBtn').setAttribute('aria-expanded',String(!off));$('railBtn').hidden=mode()!=='live';if($('jump'))$('jump').hidden=mode()!=='live';fit()}
+$('jump').onchange=e=>{const v=e.target.value;setTimeout(()=>go(v),250)};
+$('railBtn').onclick=()=>{kv.set('norail',!kv.get('norail',false));railUi()};
+$('tabPrep').onclick=()=>{$('tabPrep').setAttribute('aria-pressed','true');$('tabLive').setAttribute('aria-pressed','false');$('live').hidden=true;$('prep').hidden=false;renderPrep();railUi()};
+$('tabLive').onclick=()=>{$('tabLive').setAttribute('aria-pressed','true');$('tabPrep').setAttribute('aria-pressed','false');$('prep').hidden=true;$('live').hidden=false;renderLive();railUi()};
+$('startMtg').onclick=()=>{if(mtg){mtg=null;kv.set('mtg',null);toast('Meeting clock stopped')}else{mtg={at:Date.now(),week:W.id};kv.set('mtg',mtg);cur='open';stepAt=Date.now();renderLive();toast('Meeting clock started')}tick()};
+function go(id){if(id===cur)return;S.done[cur]=true;save();cur=id;stepAt=Date.now();T=null;renderLive();$('now').scrollTop=0}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button,[data-del]');if(!b)return;
+  if(b.dataset.del){e.stopPropagation();const[k,i]=b.dataset.del.split('|');const a=await shotsGet(k);a.splice(+i,1);await shotsSet(k,a);render();return}
+  if(b.dataset.go)go(b.dataset.go);
+  if(b.dataset.nav){const st=steps(),i=st.findIndex(s=>s.id===cur)+ +b.dataset.nav;if(st[i])go(st[i].id)}
+  if(b.dataset.reset){for(const k of b.dataset.reset.split(','))delete S.scripts[k];save();render()}
+  if(b.dataset.ptedit){const k=b.dataset.ptedit;document.querySelectorAll(`[data-ptshow="${k}"]`).forEach(x=>x.hidden=true);document.querySelectorAll(`textarea[data-pt="${k}"]`).forEach(x=>{x.hidden=false;fit();x.focus()});b.hidden=true}
+  if(b.dataset.rdedit){const w=b.closest('.rdb'),d=w&&w.querySelector('.rd'),ta=w&&w.querySelector('textarea');if(!d||!ta)return;const on=!w.classList.contains('editing');w.classList.toggle('editing',on);b.textContent=on?'Done':'Edit';if(on){hlHide();d.hidden=true;ta.hidden=false;fit();ta.focus()}else{d.textContent=ta.value;ta.hidden=true;d.hidden=false;hlPaint(d)}return}
+  if(b.dataset.verse){const N=S.notes[cur]=S.notes[cur]||{chips:[]};N.verse=N.verse===b.dataset.verse?'':b.dataset.verse;save();renderNow();return}
+  if(b.dataset.chip){const k=cur,N=S.notes[k]=S.notes[k]||{chips:[]};const c=b.dataset.chip;N.chips=N.chips.includes(c)?N.chips.filter(x=>x!==c):[...N.chips,c];save();b.setAttribute('aria-pressed',N.chips.includes(c))}
+  if(b.dataset.view){const[k,i]=b.dataset.view.split('|');const a=await shotsGet(k);$('lbImg').src=a[+i];$('lb').classList.add('on')}
+  if(b.id==='lbX')$('lb').classList.remove('on');
+  if(b.id==='shape')shape(b);
+  if(b.id==='bkCopy'){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(P))o[k]=localStorage.getItem(k)}}catch(x){}for(const k in kv.c)o[P+k]=JSON.stringify(kv.c[k]);const s=JSON.stringify(o);$('bkTxt').value=s;fit();try{await navigator.clipboard.writeText(s);toast('Backup copied. It is also in the box below.')}catch(x){$('bkTxt').focus();$('bkTxt').select();toast('Select all the text in the box below and copy it')}}
+  if(b.id==='bkRestore'){if(!$('bkTxt').value.trim()){toast('Paste the backup into the box first');return}try{const o=JSON.parse($('bkTxt').value.trim());for(const k in o)if(k.startsWith(P)){try{kv.set(k.slice(P.length),JSON.parse(o[k]))}catch(x){}}WK=weeks();fillWeeks();loadS();render();toast('Backup restored')}catch(x){toast('That backup could not be read')}}
+  if(b.dataset.qdel){ptQ.splice(+b.dataset.qdel,1);showQ()}
+  if(b.id==='nwOpen'){const nw=nextW();if(nw){W=nw;$('week').value=W.id;loadS();cur='open';renderPrep();window.scrollTo(0,0)}}
+  if(b.dataset.annclear){S[b.dataset.annclear]='';save();renderNow()}
+  if(b.id==='ptAllGo')fillAllPoints($('ptAllTxt').value,ptQ.map(x=>x.blob));
+  if(b.id==='addFromTxt')addWeek($('addTxt').value,[]);
+});
+document.addEventListener('input',e=>{
+  const t=e.target;if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
+  if(t.dataset.name){const r=S.names[t.dataset.name]=S.names[t.dataset.name]||{};r[t.dataset.f]=t.value.trim();save();clearTimeout(t._t);t._t=setTimeout(()=>{if(mode()==='live'){renderRail();document.querySelectorAll('.minisong').forEach(m=>m.outerHTML=miniSong());{const st=steps(),i=st.findIndex(s=>s.id===cur);document.querySelectorAll('.upnext').forEach(u=>u.outerHTML=upNext(st,i,u.dataset.v||''))}document.querySelectorAll('textarea[data-scr]').forEach(x=>{if(S.scripts[x.dataset.scr]===undefined){x.value=scr(x.dataset.scr);const d=x.parentElement&&x.parentElement.querySelector('.rd');if(d&&!d.hidden){d.textContent=x.value;hlPaint(d)}}})}},400)}
+  if(t.dataset.scr)setScr(t.dataset.scr,t.value);
+  if(t.dataset.note){const N=S.notes[cur]=S.notes[cur]||{chips:[]};N[t.dataset.note]=t.value;save()}
+  if(t.dataset.pt){const o=PT();const v=t.value.trim();if(v)o[t.dataset.pt]=v;else delete o[t.dataset.pt];kv.set('pts',o)}
+  if(t.id==='audNotes'){S.audNotes=t.value;save()}
+  if(t.classList&&t.classList.contains('annTxt')){S[t.dataset.k]=t.value;save()}
+  const map={pReview:'review',pAud:'audience',pCustom:'custom',pPrev:'preview'};if(map[t.id])setScr(map[t.id],t.value);
+});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='startTime'&&t.value){kv.set('start',t.value);toast('Start time saved')}
+  if(t.id==='cMode'||t.id==='pConcl'){S.concl=t.value;save();if(t.id==='cMode')renderNow()}
+  if(t.dataset.slot&&t.files.length){const k=t.dataset.slot==='this'?W.id:nextKey();const a=await shotsGet(k);for(const f of t.files){try{a.push(await small(f))}catch(x){}}await shotsSet(k,a);t.value='';renderPrep();toast('Screenshots saved')}
+  if(t.dataset.pt&&mode()==='live'){renderNow()}
+  if(t.dataset.ptimg&&t.files.length){const key=t.dataset.ptimg,files=[...t.files].sort((a,b)=>(a.lastModified||0)-(b.lastModified||0)),btn=t.previousElementSibling,n=files.length;if(btn){btn.disabled=true;btn.textContent=`Reading ${n} screenshot${n>1?'s':''}…`}toast(`Reading ${n} screenshot${n>1?'s':''}…`);try{const imgs=[];for(const f of files)imgs.push(...await slices(f));const txt=await readAll(`The attached images are consecutive sections of ${n>1?n+' screenshots, in order,':'a screenshot'} that together show one study point from a Jehovah's Witnesses brochure. Each screenshot was cut from top to bottom with a small overlap between neighbouring sections, and neighbouring screenshots may also overlap. Copy the text of the study point exactly as written, from start to finish, including its heading and any bullet or lettered points. Where a line appears twice because of an overlap, include it once. Leave out phone status bars, app menus and buttons. Plain text only, nothing added.`,imgs);if(!txt)throw new Error('empty');const o=PT();o[key]=txt;kv.set('pts',o);render();toast('Study point saved. Please check it.')}catch(x){toast(x&&x.code==='rate_limited'?'Busy right now, try again in a minute':'Could not read those screenshots');if(btn){btn.disabled=false;btn.textContent='Read it from screenshots'}}t.value=''}
+  if(t.id==='ptAllImg'&&t.files.length){for(const f of t.files){try{for(const bl of await slices(f))ptQ.push({blob:bl,data:URL.createObjectURL(bl)})}catch(x){}}t.value='';showQ()}
+  if(t.classList&&t.classList.contains('annFile')&&t.files.length){const K=t.dataset.k,b=$(K+'Btn');b.disabled=true;b.textContent='Reading…';try{const imgs=[];for(const f of t.files)imgs.push(...await slices(f));const txt=await readAll('The attached images are consecutive sections of one or more screenshots of announcements, cut from top to bottom with a small overlap between neighbouring sections. Copy every announcement exactly as written, from the first to the last, including names, dates and times. Where a line appears twice because of the overlap, include it once. One announcement per line, each starting with "• ". Plain text only, nothing added or left out.',imgs);if(txt){S[K]=(S[K]?S[K].trim()+'\n':'')+txt;save();renderNow();toast(`Added ${txt.split('\n').filter(l=>l.trim()).length} lines. Please check them.`)}else toast('No announcements found in that screenshot')}catch(x){toast(x&&x.code==='rate_limited'?'Busy right now, try again in a minute':'Could not read that screenshot')}t.value='';if($(K+'Btn')){$(K+'Btn').disabled=false}}
+  if(t.id==='castFile'&&t.files.length){const nw=nextW();if(nw){await importNames([...t.files],nw,'castBtn');renderNow()}t.value=''}
+  if(t.id==='nwFile'&&t.files.length){const nw=nextW();if(nw)await importNames([...t.files],nw,'nwBtn');t.value=''}
+  if(t.id==='impFile'&&t.files.length){await importNames([...t.files]);t.value=''}
+  if(t.id==='addImg'&&t.files.length){const imgs=[];for(const f of t.files)imgs.push((await shrink(f)).blob);await addWeek('',imgs);t.value=''}
+});
+for(const [id,slot] of [['dropThis','this'],['dropNext','next']]){const d=$(id);d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('on')});d.addEventListener('dragleave',()=>d.classList.remove('on'));d.addEventListener('drop',async e=>{e.preventDefault();d.classList.remove('on');const k=slot==='this'?W.id:nextKey();const a=await shotsGet(k);for(const f of e.dataTransfer.files)if(f.type.startsWith('image/'))a.push(await small(f));await shotsSet(k,a);renderPrep()})}
+
+document.addEventListener('keydown',e=>{if(mode()!=='live'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const st=steps(),i=st.findIndex(s=>s.id===cur)+(e.key==='ArrowRight'?1:-1);if(st[i])go(st[i].id)}if(e.key==='Escape')$('lb').classList.remove('on')});
+
+/* ---- Claude-powered helpers ---- */
+let ptQ=[];
+function showQ(){const e=$('ptQ');if(!e)return;e.innerHTML=ptQ.map((x,i)=>`<button data-qdel="${i}" aria-label="Remove screenshot ${i+1}"><img src="${x.data}" alt=""><span class="x">×</span></button>`).join('');$('ptAllBtn').textContent=ptQ.length?`Add another screenshot (${ptQ.length} added)`:'Add a screenshot'}
+async function fillAllPoints(text,imgs){
+  if(!sample)return;
+  if(!text.trim()&&!imgs.length){toast('Paste the text or choose screenshots first');return}
+  const seen=new Set(),need=W.parts.filter(isStudent).filter(p=>!seen.has(ptKey(p))&&seen.add(ptKey(p))).map(p=>({key:ptKey(p),point:p.lmd?`Love People—Make Disciples (lmd), lesson ${p.lmd[0]} "${LMD[p.lmd[0]]}", numbered point ${p.lmd[1]} (the paragraph or item numbered ${p.lmd[1]} in that lesson, including its sub-points)`:`Apply Yourself to Reading and Teaching (th), study ${p.th} "${TH[p.th]}"`}));
+  const b=$('ptAllGo');b.disabled=true;b.textContent='Reading…';toast('Reading the study points…');
+  try{
+    const r=await ask(`The attached screenshots or text below come from Jehovah's Witnesses' brochures. Find the wording for each of these study points: ${JSON.stringify(need)}. Return ONLY JSON like {"points":{"th-10":"text","lmd-2-4":"text"}}. For an lmd point, copy that numbered point's text including any lettered sub-points. For a th study, copy the study's summary line and its "How to do it" items. Copy wording exactly as written, as plain text with line breaks; keep bullets as "• ". Leave out any point you can't find; never fill in from memory.${text?'\n\nText:\n'+text:''}`,imgs);
+    const o=PT();let n=0;for(const k in (r.points||{})){const v=(r.points[k]||'').trim();if(v&&need.find(x=>x.key===k)){o[k]=v;n++}}
+    kv.set('pts',o);$('ptAllTxt').value='';if(n)ptQ=[];renderPrep();showQ();
+    toast(n?`Filled ${n} of ${need.length} points. Please check them.`:'Couldn’t find those points. Try clearer screenshots.');
+  }catch(e){toast(e&&e.code==='rate_limited'?'Busy right now, try again in a minute':'Could not read those')}
+  b.disabled=false;b.textContent='Fill in the points';
+}
+async function importNames(files,TW=W,btn='impBtn'){
+  const b=$(btn),lbl=b.textContent;b.disabled=true;b.textContent='Reading schedule…';
+  try{
+    const imgs=[];for(const f of files)imgs.push(...await slices(f));
+    const parts=[{id:'open',what:'Opening prayer'},...TW.parts.map(p=>({id:pid(p),what:`${p.n}. ${p.type==='stalk'?'Talk: '+p.theme:p.title}${p.setting?' ('+p.setting+')':''}`,second:p.type==='cbs'?'reader':p.assist?'assistant':null})),{id:'close',what:'Closing prayer'}];
+    const r=await ask(`You read a congregation's midweek meeting schedule (Our Christian Life and Ministry) from the attached screenshot(s). The week is ${TW.label}. Match each person's name to these parts: ${JSON.stringify(parts)}. Return ONLY JSON like {"week":"what week the screenshot shows","assignments":{"p3":{"name":"John Smith","assistant":""}}}. Use "assistant" for the assistant or reader where the part has one. Only include names you can actually read; never guess. If the screenshot shows a different week, still fill the parts by matching their order and titles, and report that week in "week".`,imgs);
+    const T=TW===W?S:Object.assign(blank(),kv.get('w:'+TW.id,{}));
+    let n=0;for(const k in (r.assignments||{})){const v=r.assignments[k];if(!v||!(v.name||v.assistant))continue;T.names[k]={name:(v.name||'').trim(),assistant:(v.assistant||'').trim()};n++}
+    if(TW===W)save();else kv.set('w:'+TW.id,T);renderPrep();toast(n?`Filled ${n} parts${r.week?' from '+r.week:''}. Please check them.`:'No names found in that screenshot');
+  }catch(e){toast(e&&e.code==='rate_limited'?'Busy right now, try again in a minute':'Could not read that screenshot')}
+  b.disabled=false;b.textContent=lbl;
+}
+async function addWeek(text,imgs){
+  if(!sample||(!text.trim()&&!imgs.length)){toast('Paste the week’s text or choose a screenshot first');return}
+  toast('Reading the workbook…');
+  try{
+    const r=await ask(`Convert this Our Christian Life and Ministry meeting workbook week into JSON. Return ONLY JSON with this shape: {"id":"YYYY-MM-DD (Monday of the week, year 2026 or 2027)","label":"December 21–27","reading":"Ezekiel 7–8","songs":[open,middle,close],"parts":[{"n":1,"sec":"tre|min|liv","type":"talk|gems|reading|student|stalk|disc|lac|cbs","title":"...","min":10,"setting":"House to house (student parts only)","task":"assignment wording or reference","th":10,"lmd":[2,4],"assist":true,"theme":"talk theme for student talks","points":["main points for talks and gems"]}]}. Types: talk = Treasures talk, gems = Spiritual Gems, reading = Bible Reading, student = demonstrations with an assistant, stalk = student talk, disc = discussion led by a brother, lac = other Living as Christians parts, cbs = Congregation Bible Study. Copy wording exactly from the source; never invent references. Leave out fields that don't apply.${text?'\n\nSource text:\n'+text:''}`,imgs);
+    if(!r||!r.id||!Array.isArray(r.parts)||!r.parts.length)throw new Error('bad');
+    r.parts=r.parts.map(p=>Object.assign({setting:'',task:''},p));
+    const c=kv.get('weeks',[]).filter(w=>w.id!==r.id);c.push(r);kv.set('weeks',c);WK=weeks();fillWeeks();$('addTxt').value='';renderPrep();toast(`Added ${r.label}`);
+  }catch(e){toast('Could not read that week. Try pasting the text instead.')}
+}
+async function shape(b){
+  const p=W.parts.find(q=>pid(q)===cur),N=S.notes[cur]||{chips:[]};
+  b.disabled=true;b.textContent='Shaping…';
+  try{
+    const r=await sample(`You help an elder who is chairman at a Christian congregation's midweek meeting (Jehovah's Witnesses, Our Christian Life and Ministry). Write the brief commendation and counsel he will say aloud right after a student's assignment, about 40 seconds spoken (70 to 100 words), in one natural paragraph. Begin by thanking the student by name. Give warm, specific commendation based only on the notes below. Mention the study point by name. If there is a "work on" note, add one kind, specific suggestion tied to the study point; otherwise give none. Do not invent details, do not quote scripture, avoid flattery and avoid lists of three. Plain text only.\n\nStudent: ${nm(cur)||'the student'}\nAssignment: ${p.type==='stalk'?'Talk: '+p.theme:p.title}${p.setting?', '+p.setting:''}. ${p.task||''}\nStudy point: ${studyLabel(p)}\nDid well (tapped): ${N.chips.join('; ')||'none'}\nDid well (notes): ${N.well||'none'}${N.verse?`\nVerse that stood out: ${N.verse}${N.vwords?' (words: "'+N.vwords+'")':''}${N.vwhy?'. Why: '+N.vwhy:''}. Mention this verse specifically in the commendation.`:''}\nWork on: ${N.work||'none'}`,{modelTier:'quick',cache:false});
+    N.shaped=(r.text||'').trim();S.notes[cur]=N;save();renderNow();
+  }catch(e){toast(e&&e.code==='rate_limited'?'Busy right now, try again in a minute':'Could not shape counsel just now');b.disabled=false;b.textContent='Shape my counsel'}
+}
+
+/* ---- Highlighter: hold on a word, then glide; tap a highlight to delete ---- */
+/* Study-point highlights (keys starting pt:) are shared by every week; everything else saves with the week. */
+const HL_SEL = '[data-hl]', HL_ROOT = '#now,#prep';
+let hlPreview = null, hlPending = null, hlJustGlided = 0;
+const hlGlobal = k => k.startsWith('pt:');
+const HL_COLS = ['#ffd84d', '#b5e39a', '#9fd8f8', '#cfb6f0', '#f8b4cf', '#ffc591'];
+const HL_NAMES = ['Yellow', 'Green', 'Blue', 'Purple', 'Pink', 'Orange'];
+let hlColor = 0; try { hlColor = Math.min(5, Math.max(0, +JSON.parse(localStorage.getItem('cd-hlc') || '0') || 0)); } catch(e){}
+const hlC = r => (r[2] | 0);
+/* add a range: joins same-colour highlights it touches, paints over other colours */
+function hlAdd(list, nr){
+  let s = nr[0], e = nr[1]; const c = hlC(nr);
+  const rs = (list || []).filter(x => x[1] > x[0]).map(x => [x[0], x[1], hlC(x)]);
+  let grew = true;
+  while (grew){ grew = false; for (const r of rs) if (r[2] === c && r[0] <= e && r[1] >= s && (r[0] < s || r[1] > e)){ s = Math.min(s, r[0]); e = Math.max(e, r[1]); grew = true; } }
+  const out = [];
+  for (const r of rs){
+    if (r[1] <= s || r[0] >= e){ if (!(r[2] === c && (r[1] === s || r[0] === e))) out.push(r); continue; }
+    if (r[2] === c) continue;
+    if (r[0] < s) out.push([r[0], s, r[2]]);
+    if (r[1] > e) out.push([e, r[1], r[2]]);
+  }
+  if (e > s) out.push([s, e, c]);
+  return out.sort((a, b) => a[0] - b[0]);
+}
+function hlRec(k){
+  if (hlGlobal(k)){ const g = kv.get('hlg', {}) || {}; return {r: (g.hl || {})[k] || [], t: (g.hlt || {})[k]}; }
+  return {r: (S.hl || {})[k] || [], t: (S.hlt || {})[k]};
+}
+function hlPut(k, list, txt){
+  let o;
+  if (hlGlobal(k)){ const g = kv.get('hlg', {}) || {}; o = {hl: Object.assign({}, g.hl || {}), hlt: Object.assign({}, g.hlt || {})}; }
+  else { S.hl = Object.assign({}, S.hl || {}); S.hlt = Object.assign({}, S.hlt || {}); o = S; }
+  if (list.length){ o.hl[k] = list; o.hlt[k] = txt; } else { delete o.hl[k]; delete o.hlt[k]; }
+  if (hlGlobal(k)) kv.set('hlg', o); else save();
+}
+/* keep highlights on the same words when the text around them changes (an edit, a name filled in) */
+function hlRemap(rs, o, n){
+  const L = Math.min(o.length, n.length); let p = 0; while (p < L && o[p] === n[p]) p++;
+  let q = 0; while (q < L - p && o[o.length - 1 - q] === n[n.length - 1 - q]) q++;
+  const d = n.length - o.length, mp = x => x <= p ? x : (x >= o.length - q ? x + d : null);
+  const out = [];
+  for (const rr of rs){
+    const s = rr[0], e = rr[1], c = hlC(rr);
+    const sub = o.slice(s, e), ns = mp(s), ne = mp(e);
+    if (ns != null && ne != null && n.slice(ns, ne) === sub){ out.push([ns, ne, c]); continue; }
+    const guess = ns != null ? ns : s; let best = -1, bd = Infinity, i = sub.trim() ? n.indexOf(sub) : -1;
+    while (i >= 0){ const dd = Math.abs(i - guess); if (dd < bd){ bd = dd; best = i; } i = n.indexOf(sub, i + 1); }
+    if (best >= 0){ out.push([best, best + sub.length, c]); continue; }
+    if ((n.length - q) - p < 60){ const a = ns != null ? ns : p, b = ne != null ? ne : n.length - q; if (b > a) out.push([a, b, c]); }
+  }
+  return out.reduce((acc, r) => hlAdd(acc, [Math.max(0, r[0]), Math.min(n.length, r[1]), r[2]]), []);
+}
+function hlSaved(el){
+  const k = el.dataset.hl, rec = hlRec(k); let rs = rec.r;
+  if (rs.length){ const txt = el.textContent; if (rec.t != null && rec.t !== txt){ rs = hlRemap(rs, rec.t, txt); hlPut(k, rs, txt); } }
+  return rs;
+}
+function hlTextNodes(el){ const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const a = []; let n; while ((n = w.nextNode())) a.push(n); return a; }
+function hlUnpaint(el){ el.querySelectorAll('mark.uh').forEach(mk => mk.replaceWith(...mk.childNodes)); el.normalize(); }
+function hlMerge(r){ r = r.filter(x => x[1] > x[0]).sort((a, b) => a[0] - b[0]); const o = []; for (const x of r){ const l = o[o.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else o.push([x[0], x[1]]); } return o; }
+function hlPaint(el){
+  hlUnpaint(el);
+  const k = el.dataset.hl, saved = hlSaved(el), pv = hlPreview && hlPreview[k];
+  const rs = pv ? hlAdd(saved, pv) : saved;
+  if (!rs.length) return;
+  let pos = 0;
+  for (const t of hlTextNodes(el)){
+    const v = t.nodeValue, len = v.length, s0 = pos; pos += len;
+    const parts = [];
+    rs.forEach(r => { const s = Math.max(r[0], s0), e = Math.min(r[1], s0 + len); if (e > s) parts.push([s - s0, e - s0, r[0], hlC(r)]); });
+    if (!parts.length) continue;
+    const frag = document.createDocumentFragment(); let c = 0;
+    for (const [s, e, start, col] of parts){
+      if (s > c) frag.appendChild(document.createTextNode(v.slice(c, s)));
+      const mk = document.createElement('mark'); mk.className = 'uh' + (col ? ' c' + col : ''); mk.dataset.s = start; mk.textContent = v.slice(s, e); frag.appendChild(mk); c = e;
+    }
+    if (c < len) frag.appendChild(document.createTextNode(v.slice(c)));
+    t.replaceWith(frag);
+  }
+}
+function hlPaintAll(root){ if (root) root.querySelectorAll(HL_SEL).forEach(hlPaint); }
+
+/* character positions, measured once when a glide starts */
+function hlMap(el){
+  if (el._hlMap) return el._hlMap;
+  const chars = [];
+  for (const t of hlTextNodes(el)){
+    const v = t.nodeValue;
+    for (let i = 0; i < v.length; i++){
+      const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + 1);
+      const b = r.getClientRects()[0] || r.getBoundingClientRect();
+      chars.push(b && b.width + b.height > 0 ? {l: b.left, r: b.right, t: b.top, b: b.bottom} : null);
+    }
+  }
+  return (el._hlMap = chars);
+}
+function hlOffsetAt(el, x, y){
+  const m = hlMap(el); let best = -1, bd = Infinity, after = false;
+  for (let i = 0; i < m.length; i++){
+    const c = m[i]; if (!c) continue;
+    const dy = y < c.t ? c.t - y : (y > c.b ? y - c.b : 0);
+    const dx = x < c.l ? c.l - x : (x > c.r ? x - c.r : 0);
+    const d = dy * 4 + dx;
+    if (d < bd){ bd = d; best = i; after = x > (c.l + c.r) / 2; }
+  }
+  return best < 0 ? 0 : best + (after ? 1 : 0);
+}
+let hlG = null;
+function hlEls(){ return [...document.querySelectorAll('#now [data-hl],#prep [data-hl]')].filter(el => el.getClientRects().length); }
+function hlPosAt(x, y){
+  const hit = document.elementFromPoint(x, y), el = hit && hit.closest ? hit.closest(HL_SEL) : null;
+  if (!el || !hlG) return null;
+  const i = hlG.els.indexOf(el); if (i < 0) return null;
+  return {i, o: hlOffsetAt(el, x, y)};
+}
+function hlPreviewFrom(a, b){
+  const [s, e] = (a.i < b.i || (a.i === b.i && a.o <= b.o)) ? [a, b] : [b, a];
+  const pv = {};
+  for (let i = s.i; i <= e.i; i++){
+    const el = hlG.els[i], txt = el.textContent, len = txt.length;
+    let st = i === s.i ? s.o : 0, en = i === e.i ? e.o : len;
+    if (i === s.i) while (st > 0 && /\S/.test(txt[st - 1])) st--;
+    if (i === e.i){ if (en === st) en = st + 1; while (en < len && /\S/.test(txt[en])) en++; }
+    if (en > st) pv[el.dataset.hl] = [st, en, hlColor];
+  }
+  return pv;
+}
+function hlRepaintGlide(){ const keys = new Set(Object.keys(hlPreview || {}).concat(hlG ? hlG.touched : [])); for (const el of (hlG ? hlG.els : [])) if (keys.has(el.dataset.hl)) hlPaint(el); if (hlG) hlG.touched = Object.keys(hlPreview || {}); }
+function hlGlideStart(x, y){
+  const els = hlEls(); els.forEach(el => { delete el._hlMap; });
+  hlG = {els, anchor: null, touched: []};
+  const p = hlPosAt(x, y); if (!p){ hlG = null; return false; }
+  hlG.anchor = p; hlHide();
+  hlPreview = hlPreviewFrom(p, p); hlRepaintGlide(); return true;
+}
+function hlGlideMove(x, y){
+  if (!hlG) return;
+  const p = hlPosAt(x, y); if (!p) return;
+  hlPreview = hlPreviewFrom(hlG.anchor, p); hlRepaintGlide();
+}
+function hlGlideEnd(commit){
+  if (!hlG) return;
+  const pv = hlPreview || {}; hlPreview = null;
+  const els = hlG.els; hlG = null; hlJustGlided = Date.now();
+  if (commit) for (const k in pv){
+    const el = els.find(x => x.dataset.hl === k); if (!el) continue;
+    hlPut(k, hlAdd(hlSaved(el), pv[k]), el.textContent);
+  }
+  els.forEach(el => { delete el._hlMap; hlPaint(el); });
+}
+/* touch: hold about half a second, then glide; a quick swipe still scrolls */
+let hlT = null;
+document.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1){ if (hlT){ clearTimeout(hlT.timer); hlT = null; } return; }
+  const t = e.touches[0], tgt = e.target && e.target.closest ? e.target.closest(HL_SEL) : null;
+  if (!tgt || !tgt.closest(HL_ROOT)) return;
+  hlT = {x: t.clientX, y: t.clientY, active: false};
+  hlT.timer = setTimeout(() => { if (hlT && hlGlideStart(hlT.x, hlT.y)) hlT.active = true; }, 450);
+}, {passive: true});
+document.addEventListener('touchmove', e => {
+  if (!hlT) return;
+  const t = e.touches[0];
+  if (!hlT.active){
+    if (Math.abs(t.clientX - hlT.x) > 10 || Math.abs(t.clientY - hlT.y) > 10){ clearTimeout(hlT.timer); hlT = null; }
+    return;
+  }
+  e.preventDefault();
+  if (!hlT.raf){ hlT.raf = requestAnimationFrame(() => { if (hlT){ hlT.raf = 0; hlGlideMove(hlT.mx, hlT.my); } }); }
+  hlT.mx = t.clientX; hlT.my = t.clientY;
+}, {passive: false});
+document.addEventListener('touchend', e => { if (!hlT) return; clearTimeout(hlT.timer); if (hlT.active){ e.preventDefault(); hlGlideEnd(true); } hlT = null; }, {passive: false});
+document.addEventListener('touchcancel', () => { if (!hlT) return; clearTimeout(hlT.timer); if (hlT.active) hlGlideEnd(false); hlT = null; });
+document.addEventListener('contextmenu', e => { if (e.target && e.target.closest && e.target.closest(HL_SEL) && (!e.pointerType || e.pointerType !== 'mouse')) e.preventDefault(); });
+/* mouse (Mac): press and drag across the text */
+let hlM = null;
+document.addEventListener('mousedown', e => {
+  if (e.button !== 0) return;
+  const tgt = e.target && e.target.closest ? e.target.closest(HL_SEL) : null;
+  if (!tgt || !tgt.closest(HL_ROOT)) return;
+  hlM = {x: e.clientX, y: e.clientY, active: false};
+});
+document.addEventListener('mousemove', e => {
+  if (!hlM) return;
+  if (!hlM.active){ if (Math.abs(e.clientX - hlM.x) + Math.abs(e.clientY - hlM.y) < 6) return; hlM.active = hlGlideStart(hlM.x, hlM.y); if (!hlM.active){ hlM = null; return; } }
+  e.preventDefault(); hlGlideMove(e.clientX, e.clientY);
+});
+document.addEventListener('mouseup', () => { if (hlM && hlM.active) hlGlideEnd(true); hlM = null; });
+
+/* tap a highlight: a small bar with Delete */
+const hlBar = document.createElement('div');
+hlBar.id = 'hlbar'; hlBar.hidden = true;
+hlBar.innerHTML = HL_COLS.map((c, i) => `<button type="button" class="sw" data-c="${i}" style="background:${c}" aria-label="${HL_NAMES[i]}" aria-pressed="false"></button>`).join('') + '<span class="hlsep"></span><button type="button" id="hlDel">Delete</button><button type="button" id="hlX" aria-label="Close">✕</button>';
+document.body.appendChild(hlBar);
+function hlDotUi(){ const d = document.getElementById('hlDot'); if (d) d.style.background = HL_COLS[hlColor]; const b = document.getElementById('hlColBtn'); if (b) b.title = 'Highlight color: ' + HL_NAMES[hlColor]; }
+hlDotUi();
+function hlSw(c){ hlBar.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.c === c))); }
+document.getElementById('hlColBtn').addEventListener('click', e => { e.preventDefault(); if (!hlBar.hidden && hlBar.classList.contains('colonly')){ hlHide(); return; } hlHide(); hlBar.classList.add('colonly'); hlSw(hlColor); hlBar.hidden = false; });
+function hlHide(){ hlBar.hidden = true; hlPending = null; hlBar.classList.remove('colonly'); document.querySelectorAll('mark.uh.sel').forEach(x => x.classList.remove('sel')); }
+document.addEventListener('click', e => {
+  if (!e.target || !e.target.closest || e.target.closest('#hlbar') || e.target.closest('#hlColBtn')) return;
+  if (Date.now() - hlJustGlided < 600) return;
+  const mk = e.target.closest('mark.uh');
+  if (mk){
+    const el = mk.closest(HL_SEL); if (!el) return;
+    document.querySelectorAll('mark.uh.sel').forEach(x => x.classList.remove('sel'));
+    el.querySelectorAll('mark.uh').forEach(x => { if (x.dataset.s === mk.dataset.s) x.classList.add('sel'); });
+    const cur = hlSaved(el).find(r => r[0] === +mk.dataset.s);
+    hlPending = {el, s: +mk.dataset.s}; hlBar.classList.remove('colonly'); hlSw(cur ? hlC(cur) : 0); hlBar.hidden = false; return;
+  }
+  if (hlPending) hlHide();
+});
+function hlAct(e){
+  e.preventDefault();
+  const p = hlPending;
+  if (e.currentTarget.id === 'hlDel' && p){
+    const k = p.el.dataset.hl;
+    hlPut(k, hlSaved(p.el).filter(r => r[0] !== p.s), p.el.textContent);
+    hlPaint(p.el);
+  }
+  hlHide();
+}
+function hlPick(e){
+  e.preventDefault();
+  const c = +e.currentTarget.dataset.c, p = hlPending;
+  hlColor = c; try { localStorage.setItem('cd-hlc', JSON.stringify(c)); } catch(x){}
+  hlDotUi();
+  if (p){
+    const k = p.el.dataset.hl, list = hlSaved(p.el), r = list.find(x => x[0] === p.s);
+    if (r){ hlPut(k, hlAdd(list.filter(x => x !== r), [r[0], r[1], c]), p.el.textContent); hlPaint(p.el); }
+  }
+  hlHide();
+}
+hlBar.querySelectorAll('.sw').forEach(b => b.addEventListener('click', hlPick));
+hlBar.addEventListener('mousedown', ev => ev.preventDefault());
+['hlDel', 'hlX'].forEach(id => { hlBar.querySelector('#' + id).addEventListener('click', hlAct); });
+
+(async()=>{let d=null;try{d=await window.claude?.use?.('db')}catch(e){}
+  if(!d){syncUi('local');return}
+  const tm=setTimeout(()=>syncUi('slow'),10000);
+  try{
+    const snap=await d.collection('state').get();clearTimeout(tm);
+    const seen=new Set();
+    for(const doc of snap.docs){const b=doc.data()||{};if(typeof b.k!=='string')continue;try{kv.c[b.k]=JSON.parse(b.v);seen.add(b.k)}catch(e){}}
+    kv.db=d;
+    try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key.startsWith(P))continue;const k=key.slice(P.length);if(!seen.has(k)&&k!=='mtg'){kv.c[k]=ls.get(k,null);kv.push(k)}}}catch(e){}
+    WK=weeks();fillWeeks();if(!WK.find(w=>w.id===W.id))W=WK[0];loadS();mtg=kv.get('mtg',null);if(mtg&&mtg.week!==W.id)mtg=null;
+    const f=document.activeElement;if(!f||!/INPUT|TEXTAREA/.test(f.tagName))render();
+    railUi();syncUi('saved');
+  }catch(e){clearTimeout(tm);syncUi('error',e)}
+})();
+
+/* ---- prep bridge: move names, notes and scripts between the Claude version and the offline home-screen app ---- */
+const XFER='CHAIRDESK-PREP:';
+const isClaude=!!(window.claude&&window.claude.use);
+$('xferTitle').textContent=isClaude?'Take this prep to the offline app':'Bring in prep from the Claude version';
+$('xferNote').textContent=isClaude
+  ?'After you prepare here, tap Copy my prep, open the Chairman’s Desk icon on your iPad home screen, and tap Paste prep there. Notes you add at the meeting can come back the same way.'
+  :'Prepare in the Claude version (it reads your screenshots), tap Copy my prep there, then tap Paste prep here. Everything here works without internet.';
+function xferPack(){const o={};try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key.startsWith(P))o[key.slice(P.length)]=1}}catch(e){}for(const k in kv.c)o[k]=1;const out={};for(const k in o){if(k==='mtg'||k==='norail')continue;const v=kv.get(k,null);if(v!=null)out[k]=v}return XFER+JSON.stringify({v:1,at:new Date().toISOString(),d:out})}
+function xferBring(txt){txt=String(txt||'').trim();const i=txt.indexOf(XFER);if(i<0){toast('That isn’t a Chairman’s Desk prep. Tap Copy my prep in the other app first.');return false}
+  let p;try{p=JSON.parse(txt.slice(i+XFER.length))}catch(e){toast('The prep text was cut off. Copy it again.');return false}
+  const d=p&&p.d||{};let n=0;for(const k in d){kv.set(k,d[k]);n++}
+  if(isClaude){for(const k in kv.t){clearTimeout(kv.t[k]);kv.push(k)}kv.t={}}
+  WK=weeks();fillWeeks();if(!WK.find(w=>w.id===W.id))W=WK[0];loadS();render();railUi();
+  const wk=Object.keys(d).filter(k=>k.startsWith('w:')).length;toast(`Prep brought in: ${wk} week${wk===1?'':'s'} of names and notes`);return true}
+function xferShowBox(val,forPaste){const b=$('xferBox');b.hidden=false;b.value=val||'';$('xferBoxBtns').hidden=!forPaste;$('xferBoxGo').hidden=!forPaste;if(!forPaste){b.focus();b.select();try{b.setSelectionRange(0,b.value.length)}catch(e){}}else b.focus()}
+$('xferCopy').onclick=async()=>{const t=xferPack();try{await navigator.clipboard.writeText(t);toast(isClaude?'Copied. Now tap Paste prep in the iPad app.':'Copied. Now tap Paste prep in the Claude version.')}catch(e){xferShowBox(t,false);$('xferBoxBtns').hidden=false;$('xferBoxGo').hidden=true;toast('Tap the text box, Select All, then Copy')}};
+$('xferPaste').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(t&&t.includes(XFER)){xferBring(t)}else{xferShowBox('',true);toast('Paste the prep into the box, then tap Bring in this prep')}};
+$('xferBoxGo').onclick=()=>{if(xferBring($('xferBox').value)){$('xferBox').hidden=true;$('xferBoxBtns').hidden=true}};
+$('xferBoxX').onclick=()=>{$('xferBox').hidden=true;$('xferBoxBtns').hidden=true};
+render();railUi();
+}
+</script>
+<div id="netpill" aria-live="polite"><i></i><span></span></div>
+<script>
+(function(){var p=document.getElementById('netpill'),s=p.querySelector('span'),t=null;
+function show(){var on=navigator.onLine;p.classList.toggle('off',!on);s.textContent=on?'Online \u00b7 up to date':'Offline mode \u00b7 everything is saved on this iPad';p.classList.remove('fade');clearTimeout(t);if(on)t=setTimeout(function(){p.classList.add('fade')},4000);}
+addEventListener('online',show);addEventListener('offline',show);show();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});})();
+</script>
+</body>
+</html>
