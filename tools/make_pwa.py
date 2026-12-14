@@ -1,3 +1,4 @@
+import re
 # Builds the Chairman's Desk home-screen version (pwa/) from the Claude version (index.html)
 import os,shutil,hashlib
 h=open('index.html',encoding='utf-8').read()
@@ -30,6 +31,10 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 '''
 i=h.rindex('</body>');h=h[:i]+TAIL+h[i:]
 os.makedirs('pwa',exist_ok=True)
+# Safety check: home-screen settings must sit inside <head>, or Safari makes a plain bookmark instead of an app.
+_e=re.search(r'</head\s*>',h,re.I)
+for _k in ('apple-mobile-web-app-capable','rel="manifest"','apple-touch-icon'):
+    assert _e and 0<=h.find(_k)<_e.start(), 'STOP: '+_k+' is missing or outside <head>; Safari will not install this as an app'
 open('pwa/index.html','w',encoding='utf-8').write(h)
 ver=hashlib.sha1(h.encode()).hexdigest()[:10]
 open('pwa/sw.js','w').write(open('tools/sw.template.js').read().replace('__VER__',ver))
