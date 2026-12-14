@@ -826,9 +826,9 @@ async function shape(b){
 const HL_SEL = '[data-hl]', HL_ROOT = '#now,#prep';
 let hlPreview = null, hlPending = null, hlJustGlided = 0;
 const hlGlobal = k => k.startsWith('pt:');
-const HL_COLS = ['#ffd84d', '#b5e39a', '#9fd8f8', '#cfb6f0', '#f8b4cf', '#ffc591'];
-const HL_NAMES = ['Yellow', 'Green', 'Blue', 'Purple', 'Pink', 'Orange'];
-let hlColor = 0; try { hlColor = Math.min(5, Math.max(0, +JSON.parse(localStorage.getItem('cd-hlc') || '0') || 0)); } catch(e){}
+const HL_COLS = ['#ffd84d', '#b5e39a', '#9fd8f8', '#cfb6f0', '#f8b4cf', '#ffc591', 'transparent'];
+const HL_NAMES = ['Yellow', 'Green', 'Blue', 'Purple', 'Pink', 'Orange', 'Blue underline'];
+let hlColor = 0; try { hlColor = Math.min(6, Math.max(0, +JSON.parse(localStorage.getItem('cd-hlc') || '0') || 0)); } catch(e){}
 const hlC = r => (r[2] | 0);
 /* add a range: joins same-colour highlights it touches, paints over other colours */
 function hlAdd(list, nr){
@@ -1015,7 +1015,25 @@ const hlBar = document.createElement('div');
 hlBar.id = 'hlbar'; hlBar.hidden = true;
 hlBar.innerHTML = HL_COLS.map((c, i) => `<button type="button" class="sw" data-c="${i}" style="background:${c}" aria-label="${HL_NAMES[i]}" aria-pressed="false"></button>`).join('') + '<span class="hlsep"></span><button type="button" id="hlDel">Delete</button><button type="button" id="hlX" aria-label="Close">✕</button>';
 document.body.appendChild(hlBar);
-function hlDotUi(){ const d = document.getElementById('hlDot'); if (d) d.style.background = HL_COLS[hlColor]; const b = document.getElementById('hlColBtn'); if (b) b.title = 'Highlight color: ' + HL_NAMES[hlColor]; }
+/* underline swatch, pop-up after a slide, and the bar closing itself after 4 seconds (same as Watchtower Conductor) */
+function hlUlDot(el){ if (!el) return; const u = hlColor === 6; el.style.background = u ? 'transparent' : HL_COLS[hlColor]; el.classList.toggle('hlul', u); el.innerHTML = u ? '<u>U</u>' : ''; }
+{ const u = hlBar.querySelector('.sw[data-c="6"]'); if (u && !u.querySelector('u')){ u.classList.add('ul'); u.style.background = ''; u.innerHTML = '<u>U</u>'; } }
+{ const st = document.createElement('style'); st.textContent = "mark.uh.c6,:root mark.uh.c6{background:transparent!important;-webkit-text-decoration:underline #2f6fd6;text-decoration:underline #2f6fd6;text-decoration-thickness:2.5px;text-underline-offset:3px;text-decoration-skip-ink:none}:root[data-theme=\"dark\"] mark.uh.c6{text-decoration-color:#6ea8ff}@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]) mark.uh.c6{text-decoration-color:#6ea8ff}}#hlbar .sw.ul{background:transparent!important;color:#2f6fd6;font-weight:800;font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center}#hlbar .sw.ul u,.hlul u{text-decoration-line:underline;text-decoration-color:#2f6fd6;text-decoration-thickness:2.5px;text-underline-offset:3px;color:#2f6fd6}.hlul{display:inline-flex!important;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:12px;line-height:1;color:#2f6fd6;background:transparent!important}"; (document.head || document.body).appendChild(st); }
+{ let t = 0; const arm = () => { clearTimeout(t); t = setTimeout(() => { if (!hlBar.hidden) hlHide(); }, 4000); };
+  new MutationObserver(() => { if (hlBar.hidden) clearTimeout(t); else arm(); }).observe(hlBar, {attributes: true, attributeFilter: ['hidden']});
+  hlBar.addEventListener('pointerdown', () => { if (!hlBar.hidden) arm(); }); }
+const hlGlideEnd0 = hlGlideEnd;
+hlGlideEnd = function(commit){
+  const pv = (commit && hlPreview) ? Object.assign({}, hlPreview) : null;
+  hlGlideEnd0(commit);
+  const k0 = pv && Object.keys(pv)[0]; if (!k0) return;
+  const el = [...document.querySelectorAll('[data-hl]')].find(x => x.dataset.hl === k0 && x.getClientRects().length); if (!el) return;
+  let mk = null; el.querySelectorAll('mark.uh').forEach(m => { if (+m.dataset.s <= pv[k0][0] && (!mk || +m.dataset.s >= +mk.dataset.s)) mk = m; });
+  if (!mk) return;
+  const j = hlJustGlided; hlJustGlided = 0; mk.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true})); hlJustGlided = j;
+};
+
+function hlDotUi(){ const d = document.getElementById('hlDot'); if (d) hlUlDot(d); const b = document.getElementById('hlColBtn'); if (b) b.title = 'Highlight color: ' + HL_NAMES[hlColor]; }
 hlDotUi();
 function hlSw(c){ hlBar.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.c === c))); }
 document.getElementById('hlColBtn').addEventListener('click', e => { e.preventDefault(); if (!hlBar.hidden && hlBar.classList.contains('colonly')){ hlHide(); return; } hlHide(); hlBar.classList.add('colonly'); hlSw(hlColor); hlBar.hidden = false; });
